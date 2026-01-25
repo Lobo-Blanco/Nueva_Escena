@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Acceso a Recursos Administrativos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+<?php
+ // if(!PRODUCTION) {
+ //   Tag::css("borrar/w3");
+ //   Tag::css("kumbia");
+ // } else {
+?>
+  <link rel='stylesheet' href="https://www.w3schools.com/w3css/4/w3.css">
+<?php
+  // }
+    echo Html::includeCss();
+?>
+</head>
+<body>
+  <div class="w3-container">
+    <div id="id01" class="w3-modal" style="display:block">
+      <div class="w3-modal-content w3-card-8 w3-animate-zoom" style="max-width:600px">
+<?php
+  View::content();
+?>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

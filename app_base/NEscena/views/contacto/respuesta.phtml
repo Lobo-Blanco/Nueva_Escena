@@ -1,0 +1,41 @@
+<!-- Modal content-->
+<div class="modal-content">
+	<div class="modal-header bg-info">
+		<h4 class="modal-title">Respuesta del servicio de correo</h4>
+		<button type="button" class="btn-close" data-bs-dismiss="modal">&times;</button>
+	</div>
+	<div class="modal-body text-left">
+<?php
+	if ($checkEmail) {
+		if (!$mailSend) {
+?>
+		<div class="panel panel-danger">
+			<div class="panel-heading text-center"><h3>Mensaje no enviado</h3></div>
+			<div class="panel-body"><h3>Error de la página. Consulte su duda telefónicamente.</h3></div>
+<?php
+		} else {
+			if (!$mailCopy) {
+?>
+		<div class="panel panel-warning">
+			<div class="panel-heading text-center"><h3>Mensaje enviado correctamente</h3></div>
+			<div class="panel-body">Lamentablemente, no hemos podido enviarle una copia.</div>
+<?php
+			} else {
+?>
+		<div class="panel panel-success text-center">
+			<div class="panel-heading"><h3>Mensaje enviado correctamente</h3></div>
+			<div class="panel-body">Compruebe que haya llegado una copia a su buz&oacute;n</div>
+<?php
+			}
+		}
+	} else {
+?>
+		<div class="panel panel-danger text-center">
+			<div class="panel-heading"><h3>Mensaje no enviado</h3></div>
+			<div class="panel-body">La direcci&oacute;n de email indicada es incorrecta.</div>
+<?php
+	}
+?>
+		</div>
+	</div>
+</div>

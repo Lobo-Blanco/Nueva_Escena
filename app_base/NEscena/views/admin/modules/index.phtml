@@ -1,0 +1,57 @@
+<?php
+//echo Router::get("module") . "<br>";
+//echo Router::get("controller") . "<br>";
+//echo Router::get("action") . "<br>";
+View::content();
+?>
+<aside>
+    <div class="w3-row">
+        <div class="w3-col-12">
+            <h5>M&oacute;dulos cargados</h5> 
+            <table class="w3-table-all">
+                <thead> 
+                    <tr> 
+                        <th>Nombre</th> 
+                        <th>Instalado</th>
+                        <th>Opciones</th>
+                    </tr> 
+                </thead>
+                <tbody>
+                    <?php foreach($modules as $module) : ?>
+                        <tr>
+                            <?php
+                                $moduleName = str_replace(array('installed.', '.zip'), '', basename($module));
+                                $installed = stristr($module, 'installed.');
+                            ?>
+                            <td><?= $moduleName ?></td>
+                            <td><?= $installed ? 'Si' : 'No'; ?></td>
+                            <td>
+                                <form action class="col-12" method="post", id="frmDatos"> 
+                                    <input name="module" value="<?= $moduleName?>" type="hidden" /> 
+                                    <?php if ($installed) { ?>
+                                        <a class="w3-btn w3-blue" href="javascript:Wrapper('<?= PUBLIC_PATH . 'admin/' . $moduleName ?>')">Activar</a>
+                                    <?php } else { ?>
+                                        <a class="w3-btn w3-red" href="javascript:Wrapper('<?= PUBLIC_PATH ?>admin/modules/remove', 'frmDatos')" name="action" type="submit" value="remove" onClick="return confirm('Est&aacute; seguro')">Borrar</a>
+                                    <?php } ?>
+                                    &nbsp;<a class="w3-btn w3-green" href="javascript:Wrapper('<?= PUBLIC_PATH ?>admin/modules/<?= $installed ? 'uninstall' : 'install'; ?>', 'frmDatos')" name="action" type="submit" value="<?= $installed ? 'uninstall' : 'install'; ?>"><?= stristr($module, 'installed.') ? 'desinstalar' : 'instalar'; ?></a>
+                                </form>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <br />
+    <div class="w3-row">
+        <div class="w3-col-12">
+            <h5>Carga de un nuevo m&oacute;dulo</h5> 
+        </div>
+        <div class="w3-col-12"> 
+            <form enctype="multipart/form-data" id="frmUpload" method="post" action="javascript:Upload('<?= PUBLIC_PATH ?>admin/modules/upload','frmUpload')"> 
+                <input id="module" name="module" type="file"> 
+                <button class="w3-btn w3-green" name="action" type="submit" value="upload">A&ntilde;adir</button> 
+            </form> 
+        </div> 
+    </div>
+</aside>

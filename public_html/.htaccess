@@ -1,0 +1,40 @@
+DirectoryIndex index.php
+# Si esta mod_rewrite habilitado para NEscena
+<IfModule mod_rewrite.c>
+    # Activar modo de reescritura
+    RewriteEngine On
+
+    # Directorio de instalacion, puede ser necesario si
+    # la aplicacion se ubica en public_html
+    #RewriteBase /
+
+    # No permite reescritura si el archivo o directorio existe
+
+    # Para peticiones que no son archivos ni directorios
+    # Reescribe a index.php/
+    #RewriteRule ^(.*)$ index.php/$1  [L]
+
+    # Reescribe a index.php?_url=URL
+    RewriteCond /home/o2b4bzhre8e9/public_html%{REQUEST_URI} !-f
+    RewriteCond /home/o2b4bzhre8e9/public_html%{REQUEST_URI} !-d
+    RewriteRule ^(.*)$ index.php?_url=/$1 [QSA,L]
+</IfModule>
+
+# BEGIN cPanel-generated php ini directives, do not edit
+# Manual editing of this file may result in unexpected behavior.
+# To make changes to this file, use the cPanel MultiPHP INI Editor (Home >> Software >> MultiPHP INI Editor)
+# For more information, read our documentation (https://go.cpanel.net/EA4ModifyINI)
+<IfModule php5_module>
+   php_flag asp_tags Off
+   php_flag display_errors Off
+   php_value max_execution_time 90
+   php_value max_input_time 60
+   php_value max_input_vars 1000
+   php_value memory_limit 128M
+   php_value post_max_size 16M
+   php_value session.gc_maxlifetime 1440
+   php_value session.save_path "/var/cpanel/php/sessions/ea-php56"
+   php_value upload_max_filesize 8M
+   php_flag zlib.output_compression Off
+</IfModule>
+# END cPanel-generated php ini directives, do not edit

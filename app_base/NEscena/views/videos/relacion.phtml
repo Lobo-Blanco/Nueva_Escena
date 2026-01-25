@@ -1,0 +1,42 @@
+    <link href="<?php echo PUBLIC_PATH ?>vendor/video-js/video-js.min.css" rel="stylesheet">
+    <script src="<?php echo PUBLIC_PATH ?>vendor/video-js/video.min.js"></script>
+    <!-- ======= Breadcrumbs ======= -->
+    <section id="breadcrumbs" class="breadcrumbs">
+      <div class="container">
+
+        <ol>
+          <li><a href="<?php echo PUBLIC_PATH ?>videos">Vídeos</a></li>
+          <li>Vídeos <?= $anno ?></li>
+        </ol>
+      </div>
+    </section><!-- End Breadcrumbs -->
+
+    <section class="videos">
+      <div class="container">
+        <div class="content">
+            <div class="grid">
+<?php
+	if ($listar) {
+    // Mostramos los registros
+        foreach ($listar as $videos) {
+?>
+                <div class="grid-item">
+                    <div class="member">
+                        <video id="video-<?=$videos->id ?>" class="video-js" controls preload="none" width="640" height="360">
+                            <source src="<?= $videos->ruta($videos->ruta)?>" type="video/mp4">
+                        </video>
+                    </div>
+                    <center><?= $videos->nombre ?></center>
+                </div>
+<?php
+        }
+    } else {
+?>
+<?php
+        echo "<p>No hay vídeos cargados del año $anno</p>";
+    }
+?>
+            </div>
+        </div>
+      </div>
+    </section>

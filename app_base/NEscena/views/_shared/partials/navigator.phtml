@@ -1,0 +1,88 @@
+    <h1 class="logo me-auto me-lg-0"><a href="<?= PUBLIC_PATH  ?>">NUEVA ESCENA TEATRO</a></h1>
+    <!-- Uncomment below if you prefer to use an image logo -->
+    <!-- <a href="index.html" class="logo me-auto me-lg-0"><img src="<?= PUBLIC_PATH ?>/img/logo.png" alt="" class="img-fluid"></a>-->
+
+    <nav id="navbar" class="navbar order-last order-lg-0">
+        <ul>
+            <li><a class="nav-link scrollto active" href="<?= PUBLIC_PATH  ?>">Inicio</a></li>
+            <li class="dropdown"><a href="<?= PUBLIC_PATH ?>">La compañía<i class="bi bi-chevron-down"></i></a>
+                <ul>
+                    <li><a href="<?= PUBLIC_PATH ?>#about">Presentación</a></li>
+                    <!-- <li><a href="<?= PUBLIC_PATH ?>pages/historial">Historial</a></li> -->
+                </ul>
+            </li>
+<!-- 
+            <li class="dropdown"><a href="<?= PUBLIC_PATH ?>">Espectáculos<i class="bi bi-chevron-down"></i></a>
+                <ul>
+                    <li class="dropdown"><a href="#"><span>Compañía Profesional</span> <i class="bi bi-chevron-right"></i></a>
+                        <ul>
+                            <li><a href="<?= PUBLIC_PATH ?>#profesional">Presentación</a></li>
+                            <li><a href="<?= PUBLIC_PATH ?>espectaculos/relacion/0">Espectáculos</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown"><a href="#"><span>Grupo Amateur</span> <i class="bi bi-chevron-right"></i></a>
+                        <ul>
+                            <li><a href="<?= PUBLIC_PATH ?>#amateur">Presentación</a></li>
+                            <li><a href="<?= PUBLIC_PATH ?>espectaculos/relacion/1">Espectáculos</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown"><a href="#"><span>Otras Actividades</span> <i class="bi bi-chevron-right"></i></a>
+                        <ul>
+                            <li><a href="<?= PUBLIC_PATH ?>#otras">Presentación</a></li>
+                            <li><a href="<?= PUBLIC_PATH ?>espectaculos/relacion/2">Actividades</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+ -->
+
+            <li class="dropdown"><a href="<?= PUBLIC_PATH ?>">Espectáculos<i class="bi bi-chevron-down"></i></a>
+                <ul>
+                    <li class="dropdown"><a href="#"><span>En Cartelera</span> <i class="bi bi-chevron-right"></i></a>
+                        <ul>
+                            <!-- <li><a href="<?= PUBLIC_PATH ?>#profesional">Presentación</a></li> -->
+                            <li><a href="<?= PUBLIC_PATH ?>espectaculos/relacion/0">Espectáculos</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown"><a href="#"><span>Anteriores</span> <i class="bi bi-chevron-right"></i></a>
+                        <ul>
+                            <!-- <li><a href="<?= PUBLIC_PATH ?>#amateur">Presentación</a></li> -->
+                            <li><a href="<?= PUBLIC_PATH ?>espectaculos/relacion/1">Espectáculos</a></li>
+                        </ul>
+                    </li>
+                    <li class="dropdown"><a href="#"><span>Otras Actividades</span> <i class="bi bi-chevron-right"></i></a>
+                        <ul>
+                            <li><a href="<?= PUBLIC_PATH ?>#otras">Presentación</a></li>
+                            <li><a href="<?= PUBLIC_PATH ?>espectaculos/relacion/2">Actividades</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </li>
+
+            <li><a class="nav-link scrollto " href="<?= PUBLIC_PATH ?>#testimonials">El Director</a></li>
+            <li><a class="nav-link scrollto" href="<?= PUBLIC_PATH ?>#escuela">Escuela de Teatro</a></li>
+            <li><a class="nav-link scrollto" href="<?= PUBLIC_PATH ?>#imagenes">Espacios eo</a></li>
+<!--
+            <li><a class="nav-link scrollto" href="<?= PUBLIC_PATH ?>#services">Calendario</a></li>
+-->
+                <li class="dropdown"><a href="<?= PUBLIC_PATH ?>">Archivos <i class="bi bi-chevron-down"></i></a>
+                <ul>
+<!--
+                    <li><a href="<?= PUBLIC_PATH ?>">Prensa</a></li>
+                    <li><a href="<?= PUBLIC_PATH ?>#imagenes">Imágenes</a></li>
+-->
+                    <li><a href="<?= PUBLIC_PATH ?>videos">Vídeos</a></li>
+                </ul>
+            </li>
+            <li><a class="nav-link scrollto" href="<?= PUBLIC_PATH ?>#contact">Contacto</a></li>
+<!--
+            <li><a class="nav-link scrollto" href="<?= PUBLIC_PATH ?>micromonologos">Micromonólogos</a></li>
+-->            
+        </ul>
+        <i class="bi bi-list mobile-nav-toggle"></i>
+    </nav><!-- .navbar -->
+
+    <div class="header-social-links d-flex align-items-center">
+        <?php View::partial("social", false, array("cabecera" => true)); ?>
+    </div>

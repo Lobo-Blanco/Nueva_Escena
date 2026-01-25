@@ -1,0 +1,39 @@
+<?php
+    $anno = $anno = (new Cursos)->getAnno();
+    $next = $anno + 1;
+		$curso = (new cursos)->buscar($anno);
+?>
+
+<div class="container">
+  <div class="section-title">
+    <h2>Escuela de Teatro</h2>
+    <p>Desde su comienzo, en octubre de 2009, han sido numerosos los alumnos y alumnas de diversas edades que han asistido a la ESCUELA DE TEATRO organizada por la Compañía “NUEVA ESCENA”.</p>
+    <br><p>Dado el éxito obtenido durante estos <?= Varios::NumberToText($anno - 2009) ?> años de existencia, para el curso <?= $anno . "/" . $next ?> nos marcamos como objetivo seguir afianzando la Escuela de Teatro “Nueva Escena” como foco de actividad artística, dinamizadora de la vida cultural en nuestra ciudad; y seguir siendo la Escuela de referencia para quienes buscan un espacio para aprender y disfrutar del TEATRO.</p>
+    <br><p>Este curso 2025/26 iniciamos una nueva andadura, ubicando nuestra Escuela de Teatro en el ESPACIO INTERGENERACIONAL <span style="font-size: 1.5em;">eo</span>, situado en la Avenida Inmaculada nº 44, de Ávila. Se trata de un acogedor espacio en el cual desarrollaremos plenamente nuestras clases de teatro, tanto las del curso regular, como los talleres monográficos que programemos.</p>
+<?php
+  if (!$curso) {
+?>
+    <br><p>Próximamente daremos a conocer la programación de los talleres que ofreceremos durante el curso <?= $anno . "/" . $next ?>. Pero os adelantamos que no faltarán los Talleres de Teatro (Nivel de iniciación y avanzados), Talleres de Improvisación Teatral, Taller de Teatro Inclusivo, Talleres de Cuentacuentos, Habilidades Narrativas, Lectura Expresiva y Dramatizada, Iniciación al Clown, Hablar en Público, así como otros cursos monográficos y actividades paralelas.</p>
+<?php
+  } else {
+?>
+    <br>
+<?php
+	if (is_file(FILE_PATH . "img/escuela/" . $curso->banner)) {
+?>
+    <div>
+        <img class="img-fluid" src="<?=PUBLIC_PATH . "img/escuela/" . $curso->banner; ?>" />
+    </div>
+    <br>
+<?php
+	}
+?>
+    <div class="pricing btn-wrap">
+      <a href="<?= PUBLIC_PATH . 'escuela/cursos' ?>" class="btn-buy">Programación del curso <?= $anno . "/" . $next ?></a>
+      <a href="<?= PUBLIC_PATH; ?>escuela/inscripcion/<?= $anno; ?>" class="btn-buy">Inscripción a talleres del curso <?= $anno . "/" . $next ?></a>
+    </div>
+<?php
+  }
+?>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<?php
+//echo Router::get("module") . "<br>";
+//echo Router::get("controller") . "<br>";
+//echo Router::get("action") . "<br>";
+View::content();
+?>
+<?php if ($listEventos) { ?>
+    <h2>ADMINISTRACI&Oacute;N DE LA TABLA DE EVENTOS</h2>
+    <h3>Listado de Eventos</h3>
+    <div class="w3-panel">
+	  	<input type="button" class="w3-btn w3-left" onClick="javascript:Wrapper('<?= PUBLIC_PATH; ?>admin/eventos/agregar/<?= $listEventos->current ?>')" value="A&ntilde;adir nuevo Evento">
+      <span class='w3-right'>Mostrando p&aacute;gina <?= $listEventos->current ?> de un total de <?= $listEventos->total ?></span>
+    </div>
+    <div class="w3-responsive">
+      <table class="w3-table-all">
+        <thead>
+          <tr class="w3-center">
+            <th class="w3-dark-grey w3-hover-black" width="12%">Inicio</th>
+            <th class="w3-dark-grey w3-hover-black" width="11%">Fecha</th>
+            <th class="w3-dark-grey w3-hover-black">Hora</th>
+            <th class="w3-dark-grey w3-hover-black">Lugar</th>
+            <th class="w3-dark-grey w3-hover-black">Texto corto</th>
+            <th class="w3-dark-grey w3-hover-black">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+		<?php foreach ($listEventos->items as $item) { ?>
+          <tr>
+            <td><?= date("d-m-Y", strtotime($item->inicial)); ?></td>
+            <td><?= date("d-m-Y", strtotime($item->fecha)); ?></td>
+            <td><?= date("H:i", strtotime($item->hora)); ?></td>
+            <td><?= substr(stripslashes($item->donde), 0, 40); ?></td>
+            <td><?= stripslashes($item->textocorto); ?></td>
+            <td>
+              <a class="w3-btn w3-orange" href="javascript:Wrapper('<?= PUBLIC_PATH; ?>admin/eventos/editar/<?= $item->id ?>/<?= $listEventos->current ?>')">Editar</a>
+              <a class="w3-btn w3-blue" href="javascript:Wrapper('<?= PUBLIC_PATH; ?>admin/eventos/copiar/<?= $item->id ?>/<?= $listEventos->current ?>')">Copiar</a>
+              <a class="w3-btn w3-red" href="javascript:Wrapper('<?= PUBLIC_PATH; ?>admin/eventos/borrar/<?= $item->id ?>/<?= $listEventos->current ?>')" onClick="return confirm('Está seguro')">Eliminar</a>
+              <a class="w3-btn w3-green" href="javascript:Wrapper('<?= PUBLIC_PATH; ?>admin/eventos/foto/<?= $item->id ?>/<?= $listEventos->current ?>')">Foto</a>
+            </td>
+          </tr>
+		<?php }; ?>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="w3-center w3-large w3-padding-8 w3-text-indigo">
+    <?php View::partial('kumbia/digg', false, Array('page' => $listEventos, 'show' => 20, 'url' => 'admin/eventos/index' )); ?>
+    </div>
+<?php } else { ?>
+    <?php Flash::error("No existen eventos en la tabla"); ?>
+<?php } ?>

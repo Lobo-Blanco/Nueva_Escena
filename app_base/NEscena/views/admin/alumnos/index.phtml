@@ -1,0 +1,49 @@
+<?php
+//echo Router::get("module") . "<br>";
+//echo Router::get("controller") . "<br>";
+//echo Router::get("action") . "<br>";
+View::content();
+?>
+<?php if ($listAlumnos) { ?>
+    <h2>ADMINISTRACI&Oacute;N DE LA TABLA DE ALUMNOS</h2>
+    <h3>Listado de alumnos</h3>
+    <div class="w3-panel">
+	  	<input type="button" class="w3-btn w3-left" onClick="javascript:Wrapper('<?= PUBLIC_PATH; ?>admin/alumnos/agregar/<?= $listAlumnos->current ?>')" value="A&ntilde;adir nuevo alumno">
+      <span class='w3-right'>Mostrando p&aacute;gina <?= $listAlumnos->current ?> de un total de <?= $listAlumnos->total ?></span>
+	</div>
+	<div class="w3-responsive">
+      <table class="w3-table-all w3-margin-top" id="myTable">
+        <thead>
+          <tr class="w3-center">
+            <th class="w3-dark-grey w3-hover-black" onclick="w3.sortHTML('#myTable', '.item', 'td:nth-child(1)')" style="cursor:pointer">Nombre <i class="fa fa-sort" style="font-size: 13px;"></i></th>
+            <th class="w3-dark-grey w3-hover-black" onclick="w3.sortHTML('#myTable', '.item', 'td:nth-child(2)')" style="cursor:pointer">A&ntilde;o <i class="fa fa-sort" style="font-size: 13px;"></i></th>
+            <th class="w3-dark-grey w3-hover-black">Tel Fijo</th>
+            <th class="w3-dark-grey w3-hover-black">Tel M&oacute;vil</th>
+            <th class="w3-dark-grey w3-hover-black" onclick="w3.sortHTML('#myTable', '.item', 'td:nth-child(5)')" style="cursor:pointer">Edad <i class="fa fa-sort" style="font-size: 13px;"></i></th>
+            <th class="w3-dark-grey w3-hover-black">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+		<?php foreach ($listAlumnos->items as $item) : ?>
+          <tr>
+            <td><?= ucwords(mb_strtolower($item->Nombre, "UTF-8")) . "<br><span class='w3-text-blue'>" . $item->email ."</span>"; ?></td>
+            <td><?= $item->anno; ?></td>
+            <td><?= chunk_split($item->TelFijo,3," "); ?></td>
+            <td><?= chunk_split($item->TelMovil,3," "); ?></td>
+            <td><?= $item->Edad; ?></td>
+            <td>
+              <a class="w3-btn w3-orange" href="javascript:Wrapper('<?= PUBLIC_PATH; ?>admin/alumnos/editar/<?= $item->id ?>/<?= $listAlumnos->current ?>')">Editar</a>
+              <a class="w3-btn w3-red" href="javascript:Wrapper('<?= PUBLIC_PATH; ?>admin/alumnos/borrar/<?= $item->id ?>/<?= $listAlumnos->current ?>')" onClick="return confirm('Está seguro')">Eliminar</a>
+              <a class="w3-btn w3-blue" href="javascript:Wrapper('<?= PUBLIC_PATH; ?>admin/alumnos/talleres/<?= $item->id ?>/<?= $listAlumnos->current ?>')">Talleres</a>
+            </tr>
+		<?php endforeach; ?>
+        </tbody>
+      </table>
+    </div>
+
+  <div class="w3-center w3-large w3-padding-8 w3-text-indigo">
+  <?php View::partial('kumbia/digg', false, Array('page' => $listAlumnos, 'show' => 20, 'url' => 'admin/alumnos/index' )); ?>
+  </div>
+  <?php } else { ?>
+    <?php Flash::error("No existen Alumnos en la BD") ?>
+  <?php } ?>

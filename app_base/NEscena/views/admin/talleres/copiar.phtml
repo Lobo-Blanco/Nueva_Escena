@@ -1,0 +1,15 @@
+<?php
+	View::content();
+?>
+<form class="w3-form w3-margin-bottom" id="frmDatos" action="javascript:Wrapper('<?= PUBLIC_PATH ?>admin/talleres/copiar/<?= $talleres->id ?>', 'frmDatos');">
+	<h4>Copiar Taller</h4>
+	<div class="w3-row">
+		<div class="w3-col m4 l4">
+			<label class="w3-label w3-text-blue"><b>Nombre</b></label>
+			<?= Form::text('talleres.nombre', 'class="w3-input w3-border"'); ?>
+		</div>
+	</div>
+	<br>
+	<input type="submit" value="Copiar Taller">
+	<input type="reset" value="Cancelar" onClick="javascript:Wrapper('*');">
+</form>

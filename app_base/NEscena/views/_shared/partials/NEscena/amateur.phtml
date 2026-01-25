@@ -1,0 +1,44 @@
+<div class="container">
+
+  <div class="section-title">
+    <h2>GRUPO AMATEUR</h2>
+  </div>
+
+<?php
+$registro = (new Espectaculo)->modo(1,1);
+?>
+
+<?php if($registro) { ?>
+  <div class="row">
+    <div class="col-lg-9 col-md-6">
+<?php } ?>
+      <p>
+      "Nueva Escena" dispone también de una sección amateur, cuya figura legal es la de Asociación Cultural, 
+      que se encarga de llevar a cabo diversos espectáculos en los que tanto alumnos/as actuales como alumnos/as 
+      egresados/as de nuestra Escuela de Teatro pueden continuar y completar su formación, realizando prácticas 
+      teatrales en las que adquieren una importante experiencia (como se dice en el argot teatral: les sirve 
+      para "coger tablas"). Además, este grupo amateur, puede servir de estímulo o de "trampolín" para quienes 
+      quieren dedicarse posteriormente al teatro de forma profesional. El hecho de que sea un grupo amateur no 
+      implica falta de rigor en la actividad, ni falta de compromiso de sus miembros, ni ausencia de calidad en 
+      los montajes, sino todo lo contrario. Se trata de un grupo en el que se exige un alto nivel de compromiso 
+      a sus miembros, y que trabaja con mucho rigor para poner en escena montajes de gran calidad.
+      </p>
+      <a href="<?php echo PUBLIC_PATH ?>espectaculos/relacion/1" class="btn-learn-more">Espectáculos</a>
+  <?php if($registro) { ?>
+    </div>
+    <div class="col-lg-3 col-md-6 d-flex align-items-stretch">
+      <div class="member">
+        <div class="member-img">
+          <img src="<?php echo PUBLIC_PATH ?>img/espectaculo/<?php echo $registro->imagen ?>" class="img-fluid" alt="">
+          <div class="social">
+          <a href="<?php echo PUBLIC_PATH ?>espectaculos/relacion/1">Más espectáculos</a>
+          </div>
+        </div>
+        <div class="member-info">
+          <h4><?php echo $registro->titulo ?></h4>
+          <span>Espectáculo Amateur de "Nueva Escena"</span>
+        </div>
+      </div>
+    </div>
+<?php } ?>
+</div>

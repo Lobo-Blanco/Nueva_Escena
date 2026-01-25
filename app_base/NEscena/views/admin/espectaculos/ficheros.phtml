@@ -1,0 +1,70 @@
+<?php View::content(); ?>
+<form class="w3-form" enctype="multipart/form-data" method="post" id="frmDatos" action="javascript:Upload('<?= PUBLIC_PATH ?>admin/espectaculos/ficheros/<?= $espectaculo->id ?>/<?= $page ?>', 'frmDatos')">
+<input type="hidden" id="clave" name="clave" value="">
+<h4>Ficheros del espect&aacute;culo:&nbsp;<b><?= stripslashes($espectaculo->titulo); ?></b></h4>
+	<?= Form::hidden('page', NULL, $page); ?>
+	<?= Form::button('Cancelar', 'onClick="javascript:Wrapper(\'*\');"') ?>
+<br><br>
+<table class="w3-table-all">
+<?php
+	$imagen = (new espectaculo_info)->getDocument($espectaculo, "Cartel");
+	if (!Varios::isEmptyString($imagen)) {
+?>
+<tr>
+	<td colspan="3">
+		<img class="w3-image" style="width:100%" id="imgcompleta" src="<?= PUBLIC_PATH . "img/espectaculo/" . $imagen; ?>"/>
+	</td>
+</tr>
+<tr>
+	<td colspan="3">
+		<!-- Permitir subir una imagen-->
+		<input type="button" value="Borrar imagen" onclick="Borrar('ficheroImagen')">
+<?php
+	} else {
+?>
+<tr>
+	<td colspan="3" style="border: dotted green">
+		No hay imagen cargada&nbsp;&nbsp;
+	</td>
+</tr>
+<tr>
+	<td>
+<?php
+	}
+?>
+		<input type="file" id="ficheroImagen" name="ficheroImagen" onchange="Enviar('ficheroImagen')">
+	</td>
+</tr>
+</table>
+<br>
+<table class="w3-table-all">
+<tr>
+	<td colspan="3" style="border: dotted green">
+<?php
+	$flyer = (new espectaculo_info)->getDocument($espectaculo, "Flyer");
+	if (!Varios::isEmptyString($flyer)) {
+?>
+		Flyer: <a href="<?= PUBLIC_PATH . "files/espectaculo/docs/". $flyer; ?>" target="_blank"><?= $flyer; ?></a>
+	</td>
+</tr>
+<tr>
+	<td colspan="3">
+		<input type="button" value="Borrar flyer" onclick="Borrar('ficheroFlyer')">
+<?php
+	} else {
+?>
+		No hay flyer cargado
+	</td>
+</tr>
+<tr>
+	<td colspan="3">
+<?php
+	}
+?>
+		<input type="file" id="ficheroFlyer" name="ficheroFlyer" onchange="Enviar('ficheroFlyer')">
+	</td>
+</tr>
+</table>
+<br>
+	<?= Form::button('Cancelar', 'onClick="javascript:Wrapper(\'*\');"') ?>
+<?= Form::close() ?>

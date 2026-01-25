@@ -1,0 +1,31 @@
+<?php View::content(); ?>
+<h2><?= $page_module ?></h2>
+<form class="w3-form w3-margin-bottom" id="frmDatos" action="javascript:Wrapper('<?= PUBLIC_PATH ?>administration/configuracion/databases', 'frmDatos');">
+    <div class="w3-row">
+        <div class="w3-container w3-col m6 l6">
+            <h4>Configuración en desarrollo</h4>
+            <label class="w3-label w3-text-blue"><b>Dirección del servidor</b></label>
+            <?= Form::text('development.host', "class='w3-input w3-border'", config::get('databases.development.host')); ?>
+            <label class="w3-label w3-text-blue"><b>Usuario</b></label>
+            <?= Form::text('development.username', "class='w3-input w3-border'", config::get('databases.development.username')); ?>
+            <label class="w3-label w3-text-blue"><b>Contraseña</b></label>
+            <?= Form::pass('development.password', "class='w3-input w3-border'", config::get('databases.development.password')); ?>
+            <label class="w3-label w3-text-blue"><b>Base de datos</b></label>
+            <?= Form::text('development.name', "class='w3-input w3-border'", config::get('databases.development.name')); ?>
+        </div>
+        <div class="w3-container w3-col m6 l6">
+            <h4>Configuración en producción</h4>
+            <label class="w3-label w3-text-blue"><b>Dirección del servidor</b></label>
+            <?= Form::text('production.host', "class='w3-input w3-border'", config::get('databases.production.host')); ?>
+            <label class="w3-label w3-text-blue"><b>Usuario</b></label>
+            <?= Form::text('production.username', "class='w3-input w3-border'", config::get('databases.production.username')); ?>
+            <label class="w3-label w3-text-blue"><b>Contraseña</b></label>
+            <?= Form::pass('production.password', "class='w3-input w3-border'", config::get('databases.production.password')); ?>
+            <label class="w3-label w3-text-blue"><b>Base de datos</b></label>
+            <?= Form::text('production.name', "class='w3-input w3-border'", config::get('databases.production.name')); ?>
+        </div>
+    </div>
+    <br />
+    <?= Form::submit("Guardar Configuración"); ?>
+    <?= Form::reset("Cancelar", "onClick='javascript:Wrapper(\"*\")'"); ?>
+</form>

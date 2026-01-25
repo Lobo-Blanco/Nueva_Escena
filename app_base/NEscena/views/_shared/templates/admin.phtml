@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Panel de Administraci&oacute;n de "Nueva Escena Teatro"</title>
+	<meta name="author" content="Nacor Manuel Blanco L&oacute;pez">
+    <link rel="shortcut icon" href="<?php echo PUBLIC_PATH ?>favicon.ico">
+
+<?php
+  //if(!PRODUCTION) {
+   // echo Tag::js("borrar/w3");
+  //  Tag::css("borrar/lib/w3");
+   // Tag::css("borrar/lib/w3-theme-blue-grey");
+   // Tag::css("borrar/ajax/libs/font-awesome/4.7.0/css/font-awesome.min");
+  //} else {
+?>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
+	<script src="https://www.w3schools.com/lib/w3.js"></script>
+  <link rel="stylesheet" href="https://www.w3schools.com/lib/w3.css">
+  <link rel="stylesheet" href="https://www.w3schools.com/lib/w3-theme-blue-grey.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<?php
+  // }
+    echo Html::includeCss();
+?>
+	<style>
+.flash {
+    margin: 5px 0;
+    min-height: 32px;
+    padding:3px 10px 3px 50px;
+    background-repeat: no-repeat;
+    background-position: 10px center;
+    line-height: 32px;
+    border-radius: 2px;
+}
+
+.error {
+    color: #D8000C;
+    background-color: #FFBABA;
+}
+
+.info {
+    color: #00529B;
+    background-color: #BDE5F8;
+}
+
+.valid {
+    color: #4F8A10;
+    background-color: #DFF2BF;
+}
+.warning {
+    color: #9F6000;
+    background-color: #FEEFB3;
+}
+		html,body,h1,h2,h3,h4,h5 {font-family: "Raleway", sans-serif}
+	</style>
+</head>
+<body class="w3-light-grey">
+	<!-- Top container -->
+	<div class="w3-container w3-top w3-black w3-large w3-padding" style="z-index:4">
+  		<button class="w3-btn w3-hide-large w3-padding-0 w3-hover-text-grey" onclick="w3_open();"><i class="fa fa-bars"></i>  Menu</button>
+  		<span class="w3-right w3-hide-small">COMPA&Ntilde;IA DE TEATRO "NUEVA ESCENA"</span>
+  		<span class="w3-right w3-hide-large w3-hide-medium">"NUEVA ESCENA"</span>
+	</div>
+
+	<!-- Sidenav/menu -->
+	<nav class="w3-sidenav w3-collapse w3-white w3-animate-left" style="z-index:3;width:300px;" id="mySidenav"><br>
+  		<div class="w3-container w3-row">
+    		<div class="w3-col s4">
+      			<img src="<?php echo PUBLIC_PATH; ?>img/LogoNuevaEscena.jpg" class="w3-margin-right" style="width:66px">
+    		</div>
+    		<div class="w3-col s8">
+      			<span>Bienvenido, <strong><?php echo Auth::get('nombre'); ?></strong></span><br>
+				<a href="<?php echo PUBLIC_PATH; ?>session/logout" class="w3-hover-none w3-hover-text-blue w3-show-inline-block"><i class="fa fa-power-off"></i></a>
+    		</div>
+  		</div>
+		<hr>
+  		<div class="w3-container">
+    			<h5 class="w3-text-red">Panel de Administraci&oacute;n</h5>
+  		</div>
+
+		<a href="javascript:w3_open();javascript:Wrapper('<?php echo PUBLIC_PATH; ?>admin/eventos')" class="w3-padding">Eventos</a>
+  		<a href="javascript:w3_open();javascript:Wrapper('<?php echo PUBLIC_PATH; ?>admin/reservas')" class="w3-padding">Reservas</a>
+  		<a href="javascript:w3_open();javascript:Wrapper('<?php echo PUBLIC_PATH; ?>admin/prensa')" class="w3-padding">Prensa</a>
+  		<a href="javascript:w3_open();javascript:Wrapper('<?php echo PUBLIC_PATH; ?>admin/espectaculos')" class="w3-padding">Espect&aacute;culos</a>
+  		<a href="javascript:w3_open();javascript:Wrapper('<?php echo PUBLIC_PATH; ?>admin/carrusel')" class="w3-padding">Carrusel</a>
+  		<a href="javascript:w3_open();javascript:Wrapper('<?php echo PUBLIC_PATH; ?>admin/usuarios')" class="w3-padding">Usuarios</a>
+  		<a href="javascript:w3_open();javascript:Wrapper('<?php echo PUBLIC_PATH; ?>admin/galerias')" class="w3-padding">Galerias Fotos/Videos</a>
+  		<a href="javascript:w3_open();javascript:Wrapper('<?php echo PUBLIC_PATH; ?>admin/cursos')" class="w3-padding">Cursos/Secciones/Talleres</a>
+  		<a href="javascript:w3_open();javascript:Wrapper('<?php echo PUBLIC_PATH; ?>admin/alumnos')" class="w3-padding">Alumnos</a>
+  		<a href="javascript:w3_open();javascript:Wrapper('<?php echo PUBLIC_PATH; ?>admin/telegram')" class="w3-padding">Publicar en Telegram</a>
+  		<a href="javascript:w3_open();javascript:Wrapper('<?php echo PUBLIC_PATH; ?>admin/rss/write')" class="w3-padding">Regenerar RSS</a>
+      	<a href="javascript:w3_open();javascript:Wrapper('<?php echo PUBLIC_PATH; ?>admin/modules')" class="w3-padding">Módulos</a>
+      	<a href="javascript:w3_open();javascript:Wrapper('<?php echo PUBLIC_PATH; ?>admin/configuracion/config')" class="w3-padding">Configuración</a>
+      	<a href="javascript:w3_open();javascript:Wrapper('<?php echo PUBLIC_PATH; ?>admin/configuracion/databases')" class="w3-padding">Base de Datos</a>
+  		<br><br>
+	</nav>
+
+	<!-- Overlay effect when opening sidenav on small screens -->
+	<div class="w3-overlay w3-hide-large w3-animate-opacity" onclick="w3_close()" style="cursor:pointer" title="close side menu" id="myOverlay"></div>
+
+	<!-- !PAGE CONTENT! -->
+	<div class="w3-main" style="margin-left:300px;margin-top:43px;">
+
+		<!-- Header -->
+		<header class="w3-container" style="padding-top:10px">
+	    	<h5><b><i class="fa fa-dashboard"></i> Panel de informaci&oacute;n</b></h5>
+		</header>
+
+		<div class="w3-row-padding w3-margin-bottom" id="wrapper" style="display:none;">
+			<div class="w3-card-8 w3-round w3-white">
+				<div class="w3-container w3-padding">
+					<span onclick="document.getElementById('wrapper').style.display='none'; carrusel=[];" class='w3-closebtn'>&times;</span>
+					<span id="article">
+<?php
+View::content();
+?>
+					</span>
+				</div>
+			</div>
+		</div>
+
+		<!-- The Upload Event Window -->
+		<div id="idUpload" class="w3-modal">
+			<div class="w3-modal-content w3-card-8 w3-animate-zoom">
+				<div class="w3-container w3-padding-small">
+					<p class="w3-center">Subiendo archivos</p>
+					<div class="w3-light-grey">
+						<div id="progress" class="w3-container w3-green w3-center" style="width:0%">20%</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- The Modal Event Window -->
+		<div id="idModal" class="w3-modal">
+			<div class="w3-modal-content w3-card-8 w3-animate-zoom">
+				<div class="w3-container w3-padding-small">
+				<div class="w3-light-grey">
+					<div id="modalContent" class="w3-container w3-green w3-center" style="width:0%"></div>
+				</div>
+				</div>
+			</div>
+		</div>
+
+	  	<div class="w3-row-padding w3-margin-bottom">
+    		<div class="w3-quarter">
+	      		<div class="w3-container w3-red w3-padding-16">
+        			<div class="w3-left"><i class="fa fa-comment w3-xxxlarge"></i></div>
+        			<div class="w3-right">
+	        	  		<h3>
+<?php
+	echo Load::model('eventos')->Count();
+?>
+		  				</h3>
+        			</div>
+        			<div class="w3-clear"></div>
+	        		<h4>Eventos</h4>
+      			</div>
+	    	</div>
+    		<div class="w3-quarter">
+	      		<div class="w3-container w3-blue w3-padding-16">
+        			<div class="w3-left"><i class="fa fa-eye w3-xxxlarge"></i></div>
+	        		<div class="w3-right">
+        				<h3>
+<?php
+  echo Load::model('prensa')->Count();
+?>
+						</h3>
+        			</div>
+        			<div class="w3-clear"></div>
+	        		<h4>Recortes de Prensa</h4>
+      			</div>
+    		</div>
+    		<div class="w3-quarter">
+	      		<div class="w3-container w3-teal w3-padding-16">
+        			<div class="w3-left"><i class="fa fa-image w3-xxxlarge"></i></div>
+        			<div class="w3-right">
+	          			<h3>
+<?php
+  echo Load::model('imagen')->Count();
+?>
+		  				</h3>
+	        		</div>
+    	    		<div class="w3-clear"></div>
+        			<h4>Im&aacute;genes</h4>
+      			</div>
+    		</div>
+    		<div class="w3-quarter">
+	      		<div class="w3-container w3-orange w3-text-white w3-padding-16">
+        			<div class="w3-left"><i class="fa fa-users w3-xxxlarge"></i></div>
+	        		<div class="w3-right">
+          				<h3>
+<?php
+  $actual = Load::model("cursos")->CursoActual()->anno;
+  echo Load::model('alumnos')->CountCursoActual();
+?>
+			  			</h3>
+        			</div>
+        			<div class="w3-clear"></div>
+       				<h4>Alumnos en <?php echo $actual."/".($actual+1)%100?></h4>
+	    		</div>
+    		</div>
+	  	</div>
+
+	  	<!-- Footer -->
+  		<footer class="w3-container w3-padding-16 w3-light-grey">
+	    	<p>Realizada con el Framework <a href="https://www.kumbiaphp.com/blog/" target="_blank">KumbiaPHP</a> y maquetada con <a href="http://www.w3schools.com/w3css/default.asp" target="_blank">w3.css</a></p>
+  		</footer>
+
+  	<!-- End page content -->
+	</div>
+
+	<script src="<?= PUBLIC_PATH ?>vendor/jquery/jquery.min.js"></script>
+<?php
+    echo Tag::js("spin.min");
+    echo Tag::js("backend");
+    echo Tag::js("admin/files");
+    echo Tag::js("validar");
+?>
+</body>
+</html>

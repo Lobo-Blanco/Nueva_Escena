@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Panel de Administraci&oacute;n de "Nueva Escena Teatro"</title>
+	<meta name="author" content="Nacor Manuel Blanco L&oacute;pez">
+    <link rel="shortcut icon" href="<?php echo PUBLIC_PATH ?>favicon.ico">
+
+<?php
+  //if(!PRODUCTION) {
+   // echo Tag::js("borrar/w3");
+  //  Tag::css("borrar/lib/w3");
+   // Tag::css("borrar/lib/w3-theme-blue-grey");
+   // Tag::css("borrar/ajax/libs/font-awesome/4.7.0/css/font-awesome.min");
+  //} else {
+?>
+	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Raleway">
+	<script src="https://www.w3schools.com/lib/w3.js"></script>
+  <link rel="stylesheet" href="https://www.w3schools.com/lib/w3.css">
+  <link rel="stylesheet" href="https://www.w3schools.com/lib/w3-theme-blue-grey.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<?php
+  // }
+    echo Html::includeCss();
+?>
+	<style>
+.flash {
+    margin: 5px 0;
+    min-height: 32px;
+    padding:3px 10px 3px 50px;
+    background-repeat: no-repeat;
+    background-position: 10px center;
+    line-height: 32px;
+    border-radius: 2px;
+}
+
+.error {
+    color: #D8000C;
+    background-color: #FFBABA;
+}
+
+.info {
+    color: #00529B;
+    background-color: #BDE5F8;
+}
+
+.valid {
+    color: #4F8A10;
+    background-color: #DFF2BF;
+}
+.warning {
+    color: #9F6000;
+    background-color: #FEEFB3;
+}
+		html,body,h1,h2,h3,h4,h5 {font-family: "Raleway", sans-serif}
+	</style>
+</head>
+<body class="w3-light-grey">
+	<!-- Top container -->
+	<div class="w3-container w3-top w3-black w3-large w3-padding" style="z-index:4">
+  		<button class="w3-btn w3-hide-large w3-padding-0 w3-hover-text-grey" onclick="w3_open();"><i class="fa fa-bars"></i>  Menu</button>
+  		<span class="w3-right w3-hide-small">COMPA&Ntilde;IA DE TEATRO "NUEVA ESCENA"</span>
+  		<span class="w3-right w3-hide-large w3-hide-medium">"NUEVA ESCENA"</span>
+	</div>
+
+	<!-- !PAGE CONTENT! -->
+	<div class="w3-main" style="margin-left:300px;margin-top:43px;">
+
+		<!-- The Upload Event Window -->
+		<div id="idUpload" class="w3-modal">
+			<div class="w3-modal-content w3-card-8 w3-animate-zoom">
+				<div class="w3-container w3-padding-small">
+					<p class="w3-center">Subiendo archivos</p>
+					<div class="w3-light-grey">
+						<div id="progress" class="w3-container w3-green w3-center" style="width:0%">20%</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+<?php
+View::content();
+?>
+	</div>
+
+	<script src="<?= PUBLIC_PATH ?>vendor/jquery/jquery.min.js"></script>
+<?php
+    echo Tag::js("spin.min");
+    echo Tag::js("backend");
+    echo Tag::js("admin/files");
+    echo Tag::js("validar");
+?>
+</body>
+</html>

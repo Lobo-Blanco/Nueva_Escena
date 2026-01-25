@@ -1,0 +1,106 @@
+<?php
+	View::content();
+?>
+<form class="w3-form w3-margin-bottom" id="frmDatos" action="javascript:Wrapper('<?= PUBLIC_PATH ?>admin/alumnos/agregar/<?= $page ?>', 'frmDatos');">
+	<h4>Añadir Alumno</h4>
+
+	<h5><b>Datos Personales</b></h5>
+	<div class="w3-row">
+		<div class="w3-col m9 l9" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Nombre</b></label>
+			<?= Form::text('alumno.Nombre', 'class="w3-input w3-border"',); ?>
+		</div>
+		<div class="w3-col m3 l3" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>NIF</b></label>
+			<?= Form::text('alumno.NIF', 'class="w3-input w3-border"'); ?>
+		</div>
+	</div>
+	<div class="w3-row">
+		<div class="w3-col m4 l4" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Direcci&oacute;n</b></label>
+			<?= Form::text('alumno.Direccion', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col m4 l4" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Localidad</b></label>
+			<?= Form::text('alumno.Localidad', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col m2 l2" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>CodPostal</b></label>
+			<?= Form::text('alumno.CodPostal', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col m2 l2" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Fecha Nacimiento</b></label>
+			<?= Form::text('alumno.FechaNacimiento', 'class="w3-input w3-border"'); ?>
+		</div>
+	</div>
+	<div class="w3-row">
+		<div class="w3-col m4 l4" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Provincia</b></label>
+			<?= Form::text('alumno.Provincia', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col m2 l2" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Tel&eacute;fono Fijo</b></label>
+			<?= Form::text('alumno.TelFijo', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col m2 l2" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Tel&eacute;fono M&oacute;vil</b></label>
+			<?= Form::text('alumno.TelMovil', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col m4 l4" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Email</b></label>
+			<?= Form::text('alumno.email', 'class="w3-input w3-border"'); ?>
+		</div>
+	</div>
+	<br>
+	<h5><b>Datos Bancarios</b></h5>
+	<div class="w3-row">
+		<div class="w3-col m6 l6" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Titular Cuenta</b></label>
+			<?= Form::text('alumno.TitularIBAN', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col m2 l2" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>CIF Titular</b></label>
+			<?= Form::text('alumno.CIFTitular', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col m4 l4" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>IBAN</b></label>
+			<?= Form::text('alumno.IBAN', 'class="w3-input w3-border"'); ?>
+		</div>
+	</div>
+	<br>
+	<h5><b>Experiencia</b></h5>
+	<div class="w3-row">
+		<div class="w3-col m12 l12" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Estudios</b></label>
+			<?= Form::textArea('alumno.Estudios', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col m12 l12" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Experiencia</b></label>
+			<?= Form::textArea('alumno.Experiencia', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col m12 l12" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Observaciones</b></label>
+			<?= Form::textArea('alumno.Observaciones', 'class="w3-input w3-border"'); ?>
+		</div>
+	</div>
+	<br>
+	<h5><b>Tutor (en caso de menores de edad)</b></h5>
+	<div class="w3-row">
+		<div class="w3-col m6 l6" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Nombre</b></label>
+			<?= Form::text('alumno.NomTutor', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col m2 l2" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Tel&eacute;fono</b></label>
+			<?= Form::text('alumno.TelTutor', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col m4 l4" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Email</b></label>
+			<?= Form::text('alumno.EmailTutor', 'class="w3-input w3-border"'); ?>
+		</div>
+	</div>
+
+	<br>
+	<input type="submit" value="Guardar cambios">
+	<input type="reset" value="Cancelar" onClick="javascript:Wrapper('*');">
+<?= Form::close() ?>

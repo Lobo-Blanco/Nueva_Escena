@@ -1,0 +1,69 @@
+<?php
+//echo Router::get("module") . "<br>";
+//echo Router::get("controller") . "<br>";
+//echo Router::get("action") . "<br>";
+View::content();
+?>
+<?php if ($listGalerias) { ?>
+    <h2>ADMINISTRACI&Oacute;N DE LA TABLA DE GALERÍAS</h2>
+    <h2>Listado de Galerías</h2>
+    <div class="w3-panel">
+      <input type="button" class="w3-btn w3-left" onClick="javascript:Wrapper('<?= PUBLIC_PATH; ?>admin/galerias/agregar')" value="A&ntilde;adir nueva galería">
+      <span class='w3-right'>Mostrando p&aacute;gina <?= $listGalerias->current ?> de un total de <?= $listGalerias->total ?></span>
+    </div>
+  <table class="w3-table-all">
+    <thead>
+      <tr class="w3-center">
+        <th class="w3-dark-grey w3-hover-black">Nombre</th>
+        <th class="w3-dark-grey w3-hover-black">Tipo</th>
+        <th class="w3-dark-grey w3-hover-black">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <?php foreach ($listGalerias->items as $item) : ?>
+        <tr>
+          <td><?= $item->nombre ?></td>
+          <td>
+<?php
+  switch ($item->tipo) {
+    case "i":
+      echo "Imágenes";
+      break;
+    case "v":
+      echo "Vídeos";
+      break;
+    case "iv":
+      echo "Imágenes y Vídeos";
+      break;
+  }
+?>
+          </td>
+          <td>
+            <a class="w3-btn w3-orange" href="javascript:Wrapper('<?= PUBLIC_PATH; ?>admin/galerias/editar/<?php echo $item->id ?>')">Editar</a>
+            <a class="w3-btn w3-red" href="javascript:Wrapper('<?= PUBLIC_PATH; ?>admin/galerias/borrar/<?php echo $item->id ?>')" onClick="return confirm('Está seguro')">Eliminar</a>
+
+<?php
+        if (strpos($item->tipo,"i") !== false) {
+?>
+            <a class="w3-btn w3-green" href="javascript:loadWrapper('<?= PUBLIC_PATH; ?>admin/imagenes/<?php echo $item->id ?>')">Fotos</a>
+<?php
+        }
+
+        if (strpos($item->tipo,"v") !== false) {
+?>
+            <a class="w3-btn w3-green" href="javascript:loadWrapper('<?= PUBLIC_PATH; ?>admin/videos/<?php echo $item->id ?>')">Vídeos</a>
+<?php
+        }
+?>
+          </td>
+        </tr>
+      <?php endforeach; ?>
+    </tbody>
+  </table>
+</div>
+  <div class="w3-center w3-large w3-padding-8 w3-text-indigo">
+  <?php View::partial('kumbia/digg', false, Array('page' => $listGalerias, 'show' => 20, 'url' => 'admin/galerias/index' )); ?>
+  </div>
+  <?php } else { ?>
+    <?php Flash::error("No existen galerias en la tabla") ?>
+  <?php } ?>

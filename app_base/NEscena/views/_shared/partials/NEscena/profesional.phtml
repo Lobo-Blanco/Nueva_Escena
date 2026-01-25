@@ -1,0 +1,41 @@
+<div class="container">
+
+  <div class="section-title">
+    <h2>COMPAÑÍA DE TEATRO "NUEVA ESCENA" S.L.</h2>
+  </div>
+
+<?php
+$registro = (new Espectaculo)->modo(0,1);
+?>
+
+<?php if($registro) { ?>
+  <div class="row">
+    <div class="col-lg-3 col-md-6 d-flex align-items-stretch">
+      <div class="member">
+        <div class="member-img">
+          <img src="<?php echo PUBLIC_PATH ?>img/espectaculo/<?php echo $registro->imagen ?>" class="img-fluid" alt="">
+          <div class="social">
+          <a href="<?php echo PUBLIC_PATH ?>espectaculos/relacion/0">Más espectáculos</a>
+          </div>
+        </div>
+        <div class="member-info">
+          <h4><?php echo $registro->titulo ?></h4>
+          <span>Espectáculo de "Nueva Escena" S.L.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-9 col-md-6">
+<?php } ?>
+      <p>
+      La Compañía de Teatro "Nueva Escena" S.L. es la sección profesional de Nueva Escena. Está formada por un equipo 
+      de profesionales con una amplia y reconocida trayectoria en las Artes Escénicas (interpretación, dramaturgia, 
+      dirección, escenografía, vestuario...) y que se encarga de poner en escena espectáculos de calidad, de diversos estilos 
+      y para todo tipo de públicos; y con total disponibilidad para mostrar sus trabajos en cualquier lugar de España.
+      </p>
+      <a href="<?php echo PUBLIC_PATH ?>espectaculos/relacion/0" class="btn-learn-more">Espectáculos</a>
+<?php if($registro) { ?>
+    </div>
+<?php } ?>
+  </div>
+</div>

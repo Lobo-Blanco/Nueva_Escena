@@ -1,0 +1,41 @@
+<?php
+	View::content();
+
+    $secciones->fechaInicio=Varios::date2mysql($secciones->fechaInicio);
+    $secciones->fechaFin=Varios::date2mysql($secciones->fechaFin);
+
+	$orden = array();
+	$total=Load::Model("secciones")->count("conditions: cursos_id=".$secciones->cursos_id);
+	for ($n=0; $n<$total ; $n++) $orden[]=$n;
+?>
+<form class="w3-form w3-margin-bottom" id="frmDatos" action="javascript:Wrapper('<?= PUBLIC_PATH ?>admin/secciones/editar/<?php echo $secciones->id ?>', 'frmDatos');">
+	<h4>Edici&oacute;n de Sección</h4>
+	<?= Form::hidden('secciones.id'); ?>
+	<?= Form::hidden('secciones.cursos_id'); ?>
+	<div class="w3-row">
+		<div class="w3-col m9 l9" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Nombre</b></label>
+			<?= Form::text('secciones.nombre', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col m1 l1">
+			<label class="w3-label w3-text-blue"><b>Talleres</b></label><br>
+			<?= Form::check('secciones.talleres', 1, 'class="w3-check w3-border" onChange="javascript:document.getElementById(\'evento_entradas\').disabled=!this.checked;"',$secciones->talleres); ?>
+		</div>
+		<div class="w3-col m1 l1">
+			<label class="w3-label w3-text-blue"><b>Activo</b></label><br>
+			<?= Form::check('secciones.activo', 1, 'class="w3-check w3-border"',$secciones->activo); ?>
+		</div>
+		<div class="w3-col m1 l1">
+			<label class="w3-label w3-text-blue"><b>Orden</b></label>
+			<?= Form::select('secciones.orden', $orden, 'class="w3-select w3-border"', $secciones->orden); ?>
+		</div>
+		<div class="w3-col m12 l12">
+			<label class="w3-label w3-text-blue"><b>Información</b></label>
+			<?= Form::textarea('secciones.texto', 'class="w3-input w3-border" style="height:200px;"'); ?><br>
+		</div>
+	</div>
+	<br>
+	<input type="submit" value="Guardar cambios">
+	<input type="reset" value="Cancelar" onClick="javascript:Wrapper('*');">
+</div>
+</form>

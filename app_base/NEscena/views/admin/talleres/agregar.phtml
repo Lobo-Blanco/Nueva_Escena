@@ -1,0 +1,95 @@
+<?php
+	View::content();
+
+	$edades = array("Niños y niñas de Educacin Primaria", "Alumnos de ESO y BACHILLERATO", "Jóvenes y Adultos", "Todas las edades", "Mayores de 65 años y personas con movilidad reducida");
+	$semana = array("Lunes","Martes","Miércoles","Jueves","Viernes", "Sábado");
+	$pago = array("Gratis", "Mensual", "Único");
+	$total=Load::Model("talleres")->count("conditions: secciones_id=".$idSeccion);
+	$orden = array();
+	for ($n=1; $n<=$total ; $n++) $orden[]=$n;
+?>
+<form class="w3-form" id="frmDatos" action="javascript:Wrapper('<?= PUBLIC_PATH ?>admin/talleres/agregar/<?php echo $idCurso ?>/<?php echo $idSeccion ?>', 'frmDatos')">
+	<h4>Adici&oacute;n de Taller al curso <?= $anno ?></h4>
+	<?= Form::hidden('talleres.cursos_id',null,$idCurso); ?>
+	<?= Form::hidden('talleres.secciones_id',null,$idSeccion); ?>
+	<div class="w3-row-padding">
+		<div class="w3-col" style="width:47%">
+			<label class="w3-label w3-text-blue"><b>Nombre del Taller</b></label>
+			<?= Form::text('talleres.nombre', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col" style="width:30%">
+			<label class="w3-label w3-text-blue"><b>Sección</b></label>
+			<?= Form::text('seccion', 'class="w3-input w3-border" disabled', $seccion); ?>
+		</div>
+		<div class="w3-col" style="width:5%">
+			<label class="w3-label w3-text-blue"><b>Act</b></label>
+			<?= Form::check('talleres.activo', 1, 'class="w3-check w3-border"',true); ?>
+		</div>
+		<div class="w3-col" style="width:5%">
+			<label class="w3-label w3-text-blue"><b>Cmp</b></label>
+			<?= Form::check('talleres.completo', 1, 'class="w3-check w3-border"',false); ?>
+		</div>
+		<div class="w3-col" style="width:5%">
+			<label class="w3-label w3-text-blue"><b>Prep</b></label>
+			<?= Form::check('talleres.en_preparacion', 1, 'class="w3-check w3-border"',false); ?>
+		</div>
+		<div class="w3-col" style="width:8%">
+			<label class="w3-label w3-text-blue"><b>Orden</b></label>
+			<?= Form::select('talleres.orden', $orden, 'class="w3-select w3-border"'); ?>
+		</div>
+	</div>
+	<div class="w3-row-padding">
+		<div class="w3-col" style="width:40%">
+			<label class="w3-label w3-text-blue"><b>Edades</b></label>
+			<?= Form::select('talleres.edad',$edades,"class='w3-select w3-border'"); ?>
+		</div>
+		<div class="w3-col" style="width:10%">
+			<label class="w3-label w3-text-blue"><b>Precio</b></label>
+			<?= Form::text('talleres.precioA', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col" style="width:10%">
+			<label class="w3-label w3-text-blue"><b>Precio 2</b></label>
+			<?= Form::text('talleres.precioB', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col" style="width:40%">
+			<label class="w3-label w3-text-blue"><b>Profesor</b></label>
+			<?= Form::text('talleres.profesor', 'class="w3-input w3-border"'); ?>
+		</div>
+	</div>
+	<div class="w3-row-padding">
+		<div class="w3-col" style="width:15%">
+			<label class="w3-label w3-text-blue"><b>Fecha inicial</b></label>
+			<?= Form::text('talleres.fechaInicio', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col" style="width:15%">
+			<label class="w3-label w3-text-blue"><b>Fecha final</b></label>
+			<?= Form::text('talleres.fechaFin', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col" style="width:15%">
+			<label class="w3-label w3-text-blue"><b>Hora Entrada</b></label>
+			<?= Form::text('talleres.horaInicio', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col" style="width:15%">
+			<label class="w3-label w3-text-blue"><b>Hora Salida</b></label>
+			<?= Form::text('talleres.horaFin', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col" style="width:25%">
+			<label class="w3-label w3-text-blue"><b>D&iacute;a de la semana</b></label>
+			<?= Form::select('talleres.diasSemana',$semana,"class='w3-select w3-border'"); ?>
+		</div>
+		<div class="w3-col" style="width:15%">
+			<label class="w3-label w3-text-blue"><b>Forma de Pago</b></label>
+			<?= Form::select('talleres.pago',$pago,"class='w3-select w3-border'"); ?>
+		</div>
+	</div>
+	<div class="w3-row-padding">
+		<div class="w3-col" style="width:100%">
+			<label class="w3-label w3-text-blue"><b>Informaci&oacute;n del Taller</b></label>
+			<?= Form::textarea('talleres.texto', 'class="w3-input w3-border" style="height:200px;"'); ?>
+		</div>
+	</div>
+	<br>
+	<input type="submit" value="Guardar cambios">
+	<input type="reset" value="Cancelar" onClick="javascript:Wrapper('*');">
+</div>
+</form>

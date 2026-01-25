@@ -1,0 +1,60 @@
+<?php
+	View::partial("escuela/banner", false, array("anno" => $curso->anno));
+?>
+<br />
+<div class="cursos">
+	<h3>Ficha Inscripci&oacute;n</h3>
+</div>
+<div id="forminscripcion" class="panel gray" style="padding: 10px">
+<form name="frmInscripcion" accept-charset="UTF-8" onSubmit="return validarInscripcion(this)">
+	<input type="hidden" name="MAX_FILE_SIZE" value="1024000">
+	<input type="hidden" name="frmAnno" value="<?= $curso->anno ?>">
+<?php
+
+$tabs[] = array('title' => 'Datos Personales', 'partial' => 'escuela/DatPer', 'parameters' => array());
+//$tabs[] = array('title' => 'Datos Bancarios', 'partial' => 'escuela/DatBan', 'parameters' => array());
+$tabs[] = array('title' => 'Experiencia', 'partial' => 'escuela/Exper', 'parameters' => array());
+//$tabs[] = array('title' => 'Tutor&iacute;a', 'partial' => 'escuela/Tutor', 'parameters' => array());
+$tabs[] = array('title' => 'Talleres', 'partial' => 'escuela/Talleres',
+                'parameters' => array(
+                                      'curso' => ($curso)
+                                      ));
+
+echo Tabs::open($tabs); /* creamos los tabs, tabs es un array,
+                      que contiene un titulo, un partial, y
+                      los parametros a enviar a ese partial  */
+?>
+	<br />
+	<div class="row">
+		<div class="col-sm-12">
+			<button class="btn" type="button" onClick="loadModal('<?= PUBLIC_PATH; ?>escuela/LecturaTXT/normas.txt'); document.frmInscripcion.frmAcpNorm.checked=true;">
+				<div class="input-group">
+					<span class="input-group-addon">
+						<input class="checkbox" name="frmAcpNorm" id="frmAcpNorm" type="checkbox">
+					</span>
+					<span class="form-control">He leido y ACEPTO las normas de funcionamiento</span>
+				</div>
+			</button>
+			<br />
+			<button class="btn" type="button" onClick="loadModal('<?= PUBLIC_PATH; ?>escuela/LecturaTXT/privado.txt');  document.frmInscripcion.frmAcpProt.checked=true;">
+				<div class="input-group">
+					<span class="input-group-addon">
+						<input class="checkbox" name="frmAcpProt" id="frmAcpProt" type="checkbox">
+					</span>
+					<span class="form-control">He leido y ACEPTO la política de privacidad</span>
+				</div>
+			</button>
+		</div>
+	</div>
+	<br />
+	<p class="text-center">
+		<button class="btn btn-primary" name="enviar" type="submit">Inscribirse en los cursos&nbsp; &#10095;</button>
+	</p>
+	<span style="color:red;">*</span> = requerido<br />
+</form>
+</div>
+<br />
+<div class="text-white" style="font-size: 120%">Si necesitas ayuda, puedes llamar al <b>616 723 219</b> o <button class="btn btn-default" onClick="loadModal('<?= PUBLIC_PATH; ?>contacto/formulario/Ayuda.WEB')"><span class="text-red"><b>Contactar via email</b></span></button></div>
+<a class="btn btn-primary" href="javascript:Wrapper('*', true)">Volver atr&aacute;s</a>
+<script>page = ["Inscripción", "<?= Router::get('route'); ?>"]</script>
+<?php if (Input::hasPost('ajax')) { View::template(NULL); } ?>

@@ -1,0 +1,13 @@
+<form class="w3-form w3-margin-bottom" id="frmDatos" action="javascript:Wrapper('<?= PUBLIC_PATH ?>admin/normas/<?= $guardar ?>', 'frmDatos');">
+	<?= Form::hidden('info.id'); ?>
+	<h4>Editar apartado <?= $titulo ?></h4>
+	<div class="w3-row">
+		<div class="w3-col m12 l12">
+			<?= Form::label("<b>Informaci&oacute;n</b>", 'value', 'class="w3-text-blue"'); ?>
+			<?= Form::textarea('value', 'class="w3-input w3-border" style="height:300px;"', $value); ?>
+		</div>
+	</div>
+	<br>
+	<?= Form::submit("<i class='fa fa-save'></i> Guardar", 'class="w3-button w3-green w3-round-xxlarge" name="guardar"'); ?>
+	<?= Form::reset("<i class='fa fa-ban'></i> Cancelar", 'class="w3-button w3-red w3-round-xxlarge" onClick="javascript:Wrapper(\'' . "*" . '\')" name="cancelar"'); ?>
+<?= Form::close() ?>

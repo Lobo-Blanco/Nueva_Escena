@@ -1,0 +1,106 @@
+<?php header('Access-Control-Allow-Origin: ' . PUBLIC_PATH); ?>
+<!DOCTYPE html>
+<html lang="en">
+
+<?php View::partial("head") ?>
+
+<body>
+
+  <!-- ======= Hero Section ======= -->
+  <section id="hero">
+    <div class="hero-container">
+      <div id="viewport" class="" style="overflow-y: hidden; overflow-x: hidden;">
+        <?php View::Content() ?>
+      </div>
+      <!--       <h1>"NUEVA ESCENA"</h1>
+      <h2>COMPAÑÍA DE TEATRO</h2>
+      <h3>Creamos espectáculos de teatro de diversos estilos y para todo tipo de públicos.</h3>
+      <h2>ESCUELA DE TEATRO</h2>
+      <h3>Impartimos Cursos de Teatro para todas las edades. Niveles de iniciación y avanzados.</h3>
+ -->
+    </div>
+  </section><!-- End Hero -->
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="d-flex align-items-center ">
+    <div class="container-fluid d-flex align-items-center justify-content-lg-between">
+
+      <?php View::partial("navigator", false, array('main' => true)) ?>
+
+    </div>
+  </header><!-- End Header -->
+
+  <main id="main">
+    <!-- ======= About Section ======= -->
+    <section id="about" class="about">
+      <?php View::partial("NEscena/about"); ?>
+    </section><!-- End About Section -->
+
+    <!-- ======= Our Values Section ======= -->
+    <section id="cartelera" class="espectaculo">
+      <?php View::partial("NEscena/cartelera"); ?>
+    </section><!-- End Our Values Section -->
+
+    <!-- ======= Our Values Section ======= -->
+    <section id="anteriores" class="espectaculo">
+      <?php View::partial("NEscena/anteriores"); ?>
+    </section><!-- End Our Values Section -->
+
+    <!-- ======= Our Values Section ======= -->
+    <section id="otras" class="espectaculo">
+      <?php View::partial("NEscena/actividades"); ?>
+    </section><!-- End Our Values Section -->
+
+    <!-- ======= Our Values Section ======= -->
+    <section id="formacion" class="espectaculo">
+      <?php View::partial("NEscena/formacion"); ?>
+    </section><!-- End Our Values Section -->
+
+    <!-- ======= Our Values Section ======= -->
+    <section id="imagenes" class="portfolio">
+      <?php View::partial("NEscena/imagenes"); ?>
+    </section><!-- End Our Values Section -->
+
+    <!-- ======= Testimonials Section ======= -->
+    <section id="testimonials" class="testimonials section-bg">
+      <?php View::partial("NEscena/director"); ?>
+    </section><!-- End Testimonials Section -->
+
+    <!-- ======= Cta Section ======= -->
+    <section id="escuela" class="cta">
+      <?php View::partial("NEscena/escuela"); ?>
+    </section><!-- End Cta Section -->
+
+    <!-- ======= Contact Section ======= -->
+    <section id="contact" class="contact">
+      <?php View::partial("NEscena/contact"); ?>
+    </section><!-- End Contact Section -->
+
+    <!-- The Modal -->
+    <div class="modal" id="idModal">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <!-- Modal Header -->
+        <div id="modalHeader" class="modal-header"></div>
+        <!-- Modal body -->
+        <div id="modalContent" class="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer">
+    <?php View::partial("copyright") ?>
+  </footer><!-- End Footer -->
+
+
+  <div id="preloader"></div>
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <?php View::partial("foot") ?>
+
+</body>
+
+</html>

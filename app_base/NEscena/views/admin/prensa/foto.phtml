@@ -1,0 +1,30 @@
+<?php
+	View::content();
+	// Verificamos que haya alguna foto y la mostramos para borrar
+	if (!is_null($prensa->enlaceinterno) && is_file(FILE_PATH . 'img/prensa/' . $prensa->enlaceinterno)) {
+?>
+<form class="w3-form w3-margin-bottom" id="frmDatos" action="javascript:Wrapper('<?= PUBLIC_PATH ?>admin/prensa/foto/<?php echo $prensa->id ?>', 'frmDatos');">
+	<?= Form::hidden('clear', NULL, 'SI') //para saber si se envió el form ?>
+	<?= Form::submit('Eliminar foto') ?>
+	<?= Form::reset('Cancelar', 'onClick="javascript:Wrapper(\'*\');"') ?>
+	<?= Form::submitImage("prensa/" . $prensa->enlaceinterno, "style='width:100%'' class='w3-image'") ?>
+	<?= Form::submit('Eliminar foto') ?>
+	<?= Form::reset('Cancelar', 'onClick="javascript:Wrapper(\'*\');"') ?>
+<?= Form::close() ?>
+<?php
+	} else {
+?>
+<form enctype="multipart/form-data" class="w3-form w3-margin-bottom" id="frmDatos" action="javascript:Upload('<?= PUBLIC_PATH ?>admin/prensa/foto/<?php echo $prensa->id ?>', 'frmDatos');">
+	<?= Form::hidden('clear', NULL, 'NO') //para saber si se envió el form ?>
+	<div class="w3-row">
+		<div class="w3-col m12 l12">
+			<label class="w3-label w3-text-blue"><b>Imagen</b></label>
+			<input name="archivo", class="w3-input w3-border" type="file">
+			<?= Form::submit('Subir imagen') ?>
+			<?= Form::reset('Cancelar', 'onClick="javascript:Wrapper(\'*\';"') ?>
+		</div>
+	</div>
+</form>
+<?php
+	}
+?>

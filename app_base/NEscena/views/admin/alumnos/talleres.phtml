@@ -1,0 +1,63 @@
+<?php
+View::content();
+?>
+<?php if ($tallerAlumno) { ?>
+    <h2>ADMINISTRACI&Oacute;N DE LA TABLA DE TALLERES DE ALUMNO</h2>
+    <h3>Listado de alumnos</h3>
+    <div class="w3-panel">
+	  	<input disabled type="button" class="w3-btn w3-left" onClick="javascript:Wrapper('<?= PUBLIC_PATH; ?>administration/alumnos/agregar')" value="A&ntilde;adir nuevo alumno">
+      <span class='w3-right'>Mostrando p&aacute;gina <?= $tallerAlumno->current ?> de un total de <?= $tallerAlumno->total ?></span>
+	</div>
+	<div class="w3-responsive">
+        <table class="w3-table-all w3-margin-top" id="myTable">
+            <thead>
+                <tr class="w3-center">
+                <th class="w3-dark-grey w3-hover-black" >Nombre <i class="fa fa-sort" style="font-size: 13px;"></i></th>
+                <th class="w3-dark-grey w3-hover-black">Tel Fijo</th>
+                <th class="w3-dark-grey w3-hover-black">Tel M&oacute;vil</th>
+                <th class="w3-dark-grey w3-hover-black">Edad <i class="fa fa-sort" style="font-size: 13px;"></i></th>
+            </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><?= ucwords(mb_strtolower($alumno->Nombre, "UTF-8")) . "<br><span class='w3-text-blue'>" . $alumno->email ."</span>"; ?></td>
+                    <td><?= chunk_split($alumno->TelFijo,3," "); ?></td>
+                    <td><?= chunk_split($alumno->TelMovil,3," "); ?></td>
+                    <td><?= $alumno->Edad; ?></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="w3-responsive">
+        <table class="w3-table-all w3-margin-top" id="myTable">
+            <thead>
+                <tr class="w3-center">
+                    <th class="w3-dark-grey w3-hover-black">Año</th>
+                    <th class="w3-dark-grey w3-hover-black">Seccion</th>
+                    <th class="w3-dark-grey w3-hover-black">Taller</th>
+                    <th class="w3-dark-grey w3-hover-black">Fecha Alta</th>
+                    <th class="w3-dark-grey w3-hover-black">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+		<?php foreach ($tallerAlumno as $item) : ?>
+                <tr>
+                    <td><?= (new cursos)->find((int)$item->cursos_id)->anno; ?></td>
+                    <td><?= (new secciones)->find((int)$item->secciones_id)->nombre; ?></td>
+                    <td><?= (new talleres)->find((int)$item->talleres_id)->nombre; ?></td>
+                    <td><?= $item->fecha; ?></td>
+                    <td>
+                        <a disabled class="w3-btn w3-red" href="javascript:Wrapper('<?= PUBLIC_PATH; ?>administration/alumnos/borrar/<?= $item->id ?>')" onClick="return confirm('Está seguro')">Eliminar</a>
+                    </td>
+                </tr>
+		<?php endforeach; ?>
+            </tbody>
+        </table>
+    </div>
+
+  <div class="w3-center w3-large w3-padding-8 w3-text-indigo">
+  <?php View::partial('kumbia/digg', false, Array('page' => $tallerAlumno, 'show' => 20, 'url' => 'administration/alumnos/index' )); ?>
+  </div>
+  <?php } else { ?>
+    <?php Flash::error("No existen registros de alumnos en la tabla") ?>
+  <?php } ?>

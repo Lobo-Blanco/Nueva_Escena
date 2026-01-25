@@ -1,0 +1,25 @@
+<?php View::content(); ?>
+<form class="w3-form w3-margin-bottom" id="frmDatos" action="javascript:Wrapper('<?= PUBLIC_PATH ?>admin/cursos/agregar', 'frmDatos');">
+	<h4>Adici&oacute;n de Curso</h4>
+	<div class="w3-row">
+		<div class="w3-col m3 l3" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Año</b></label>
+			<?= Form::text('cursos.anno', 'class="w3-input w3-border"', ""); ?>
+		</div>
+		<div class="w3-col m4 l4" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Fecha Inicial</b></label>
+			<?= Form::text('cursos.fechaInicio', 'class="w3-input w3-border"', date("d-m-Y")); ?>
+		</div>
+		<div class="w3-col m4 l4" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Fecha Final</b></label>
+			<?= Form::text('cursos.fechaFin', 'class="w3-input w3-border"', date("d-m-Y")); ?>
+		</div>
+		<div class="w3-col s2 m1 l1">
+			<label class="w3-label w3-text-blue"><b>Act.</b></label><br>
+			<?= Form::check('cursos.activo', 1, 'class="w3-check w3-border"', true); ?>
+		</div>
+	</div>
+	<br>
+	<input type="submit" value="A&ntilde;adir Curso">
+	<input type="reset" value="Cancelar" onClick="javascript:Wrapper('*');">
+</form>

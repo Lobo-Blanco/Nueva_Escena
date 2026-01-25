@@ -1,0 +1,118 @@
+<section>
+<div class="container">
+<?php
+$cursoRegular = (new Talleres)->find("conditions: cursos_id=" . $curso->id . " and pago and activo", "group: secciones_id", "columns: secciones_id");
+
+if (!$cursoRegular) {
+	echo "<div class='cursos'><h3>ERROR: No hay talleres en este curso</h3></div>";
+} else {
+	foreach ($cursoRegular as $bloque) {
+		$seccion = (new Secciones)->find("conditions: id = " . $bloque->secciones_id, "columns: nombre")[0];
+		$talleres = (new Talleres)->find("conditions: secciones_id = " . $bloque->secciones_id, "order: orden");
+?>
+		<br />
+		<div class="row">
+			<div class="col-sm-12">
+				<div class="panel gray">
+					<h3 class="text-center">PRECIOS EN <?= strtoupper($seccion->nombre) ?></h3>
+				<?php
+				echo "<table class='table table-hover'>";
+				echo "<thead><tr class='info'><th width='75%'>Nombre del Taller</th><th class='text-center'>Importe mensual</th></tr></thead>";
+				echo "<tbody>";
+
+				foreach ($talleres as $taller) {
+					if ($taller->activo && strlen($taller->profesor) > 0) {
+						echo "<tr><td>" .  $taller->nombre . "</td>";
+						echo "<td class='text-center'>" . $taller->precioA . " &euro;/mes" . "</td></tr>";
+					}
+				}
+
+				echo "</tbody></table>";
+	}
+				?>
+				</div>
+			</div>
+		</div>
+<!-- 		<div class="panel gray">
+			<h3 class="text-center">DESCUENTOS EN TALLERES DEL CURSO REGULAR</h3>
+			<table class="table table-hover" summary="Precios y descuentos Curso <?= $curso->anno . "/" . ($curso->anno + 1) ?>">
+				<thead>
+					<tr class="info">
+						<th width="65%">Tipo de descuento</th>
+						<th class="text-center">Importe mensual</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td>Por matricularse en dos Talleres</td>
+						<td class="text-center">Descuento de 10 &euro;/mes</td>
+					</tr>
+					<tr>
+						<td>Por matricularse en tres Talleres</td>
+						<td class="text-center">Descuento de 15 &euro;/mes</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+ -->		<br />
+		<?php
+		$cursoNoRegular = (new Talleres)->find("conditions: cursos_id=" . $curso->id . " and pago > 1 and activo", "group: secciones_id", "columns: secciones_id");
+
+		if ($cursoNoRegular) {
+			foreach ($cursoRegular as $bloque) {
+				$seccion = (new Secciones)->find("conditions: id = " . $bloque->secciones_id, "columns: nombre")[0];
+				$talleres = (new Talleres)->find("conditions: secciones_id = " . $bloque->secciones_id, "order: orden");
+		?>
+				<div class="panel">
+					<h3 class="text-center">PRECIOS EN <?= strtoupper($seccion->nombre) ?></h3>
+			<?php
+				echo "<table class='table table-hover'>";
+				echo "<thead><tr class='info'><th width='75%'>Nombre del Taller</th><th class='text-center'>Importe mensual</th></tr></thead>";
+				echo "<tbody>";
+
+				foreach ($talleres as $taller) {
+					if (strlen($taller->profesor) > 0) {
+						echo "<tr><td>" .  stripslashes($taller->nombre);
+						if ($taller->pago < 3) {
+							echo '<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Alumnos Escuela de Teatro';
+						};
+						echo "</td>";
+						echo "<td class='text-center'>";
+						if ($taller->precioA == 0) {
+							echo "A concretar";
+							if ($taller->pago < 3) {
+								echo '<br>A concretar';
+							};
+						} else {
+							if ($taller->precioB > 0) {
+								echo $taller->precioA . " &euro;<br>" . $taller->precioB . " &euro;";
+							} else {
+								echo $taller->precioA . " &euro;<br>A concretar";
+							}
+						}
+						echo  "</td></tr>";
+
+						echo "<tr><td>" .  stripslashes($taller->nombre) . "</td>";
+						echo "<td class='text-center'>" . $taller->precioA . " &euro;/mes" . "</td></tr>";
+					}
+				}
+
+				echo "</tbody></table>";
+			}
+		}
+			?>
+				</div>
+			<?php
+		}
+			?>
+			<script>
+				page = ["Precios", "<?= Router::get('route'); ?>"]
+			</script>
+			<?php if (Input::hasPost('ajax')) {
+				View::template(NULL);
+			} ?>
+	<div class="panel panel-default text-center">
+		<a class="btn btn-primary" style="color: #ffffff" href="<?= PUBLIC_PATH ?>escuela/cursos">Volver atr&aacute;s</a>
+	</div>
+</div>
+</section>

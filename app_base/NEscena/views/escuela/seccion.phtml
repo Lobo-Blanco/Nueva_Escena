@@ -1,0 +1,93 @@
+	<section id="pricing" class="pricing2">
+    	<div class="container">
+
+        	<div class="section-title">
+				<h2><?= $seccion->nombre ?></h2>
+<?php
+	if ($seccion->texto) {
+?>
+<?php
+		$cadenas = explode("\n",$seccion->texto);
+		$arrlength = count($cadenas);
+
+		$regex = "/%([^%]+)%/";
+
+		for($x = 0; $x < $arrlength; $x++) {
+			$cadenas[$x] = rtrim(preg_replace($regex, "<b>$1</b>", $cadenas[$x]));
+			print "<p>" . $cadenas[$x] . "</p>";
+		}
+?>
+			</div>
+<?php
+	}
+
+	$semana = array("Lunes","Martes","Mi&eacute;rcoles","Jueves","Viernes", "S&aacute;bado");
+	// Mostramos los registros añadiendo al final de cada uno edit y delete
+
+	if (!$talleres && $seccion->talleres) {
+		//echo "<h3>ERROR: Esta secci&oacute;n no tiene talleres disponibles para el a&ntilde;o " . $curso->anno . "</h3>";
+	} else if ($talleres) {
+?>
+			<div class="row" style="display: flex; justify-content: center;">
+<?php
+		foreach ($talleres as $taller) {
+			echo "<div class='" . "col-lg-3 col-md-6 mt-4" . "'>";
+			if (strlen($taller->profesor) > 0) {
+				echo "<div class='box'>";
+				//echo "<h3><a " . (! $taller->completo ? " href=\"" . PUBLIC_PATH . "escuela/taller/" . $taller->id . "\"": "" ) . "><span>" . mb_strtoupper($taller->nombre) . "</span></a></h3>";
+				echo "<h3><a href=\"" . PUBLIC_PATH . "escuela/taller/" . $taller->id . "\"><span>" . mb_strtoupper($taller->nombre) . "</span></a></h3>";
+				echo "<ul>";
+				if ($taller->horaInicio == "01:00") {
+					echo "<li>Fechas y horarios a concretar<br /></li>";
+				} elseif ($taller->horaFin == "01:00") {
+					echo "<li>" . $semana[$taller->diasSemana];
+					echo " (duración semanal de " . substr($taller->horaInicio,0,2) . " horas)</li>";
+				} else {
+					echo "<li>" . $semana[$taller->diasSemana];
+					echo ", de " . $taller->horaInicio . " a " . $taller->horaFin . " h.</li>";
+				}
+
+				if ($taller->completo) {
+					echo "<li><b>COMPLETO</b></li>";
+				} else {
+					if ($taller->precioA == 0) {
+						if ($taller->pago != 2) {
+							echo "<li>Entrada libre hasta completar el aforo</li>";
+						} else {
+							echo "<li>Precio a concretar</li>";
+						}
+					} else {
+						if ($taller->precioB > 0) {
+							echo "<li>Precio: " . $taller->precioA . " &euro; (alumnos de la escuela de teatro " . $taller->precioB . " &euro;)</li>";
+						} else {
+							echo "<li>Precio: " . $taller->precioA . " &euro;" . (($taller->pago = 1) ? "/mes" : "") . "</li>";
+						}
+					}
+				}
+
+				if (strlen($taller->profesor) > 0) {
+					echo (($taller->pago == 2) ? "<li>Dirige la sesi&oacute;n: " : "<li>Profesor: ") . $taller->profesor . "</li>";
+				}
+				echo "</ul></div>";
+			} else {
+				echo "<div class='box'>";
+				//echo "<h3><a " . (! $taller->completo ? " href=\"" . PUBLIC_PATH . "escuela/taller/" . $taller->id . "\"": "" ) . "><span>" . mb_strtoupper($taller->nombre) . "</span></a></h3>";
+				echo "<h3><a href='#'><span>" . mb_strtoupper($taller->nombre) . "</span></a></h3>";
+				echo "</div>";
+				echo "<ul><li>Fechas y horarios a concretar próximanemte<br /></li></ul>";
+			}
+			echo "</div>";
+		}
+?>
+<?php
+	}
+?>
+			<br>
+			</div>
+			<div class="panel panel-default text-center">
+				<a class="btn btn-primary" style="color: #ffffff" href="<?= PUBLIC_PATH ?>escuela/cursos">Volver atr&aacute;s</a>
+			</div>
+		</div>
+	</section>
+<script>page = ["<?= $seccion->nombre ?>", "<?= Router::get('route'); ?>"]</script>
+<?php if (Input::hasPost('ajax')) { View::template(NULL); } ?>

@@ -1,0 +1,52 @@
+		<?php
+			$documentos = (New espectaculo_info)->documents($espectaculo->id);
+			$imagen = "";
+			foreach ($documentos as $documento) {
+				if ($documento->nombredoc == "Cartel") {
+					$imagen = $documento->rutadoc;
+				}
+			}
+		?>
+		<?php
+			if ($imagen == "" ) {
+?>
+				<p style="text-align: center; padding: 150px 0;"><?= $espectaculo->titulo ?></p>
+<?php
+			} else {
+?>
+		<div class="member-img">
+        	<img class="img-fluid" src="<?= PUBLIC_PATH . "img/espectaculo/" . $imagen ?>" />
+        	<div class="social">
+        		<?php
+
+				if (count($documentos) > 0) {
+					?>
+						<a href="javascript:loadModal('<?= PUBLIC_PATH . 'espectaculos/masinfo/' . $espectaculo->id; ?>','')" role="button">Información</a>
+					<?php
+					}
+
+				/*if (count($documentos) == 1) {
+				?>
+        			<a href="<?= PUBLIC_PATH . 'files/espectaculo/docs/' . $documentos[0]->rutadoc; ?>" target="_blank" role="button">Información</a>
+        		<?php
+				}*/
+
+				if ($espectaculo->galerias_id > 0) {
+				?>
+        			<a href="javascript:Wrapper('<?= PUBLIC_PATH . 'galerias/espectaculo/' . $espectaculo->galerias_id; ?>')" role="button">Imágenes</a>
+        		<?php
+				}
+
+				/*if (count($documentos) > 1) {
+				?>
+        			<a href="javascript:loadModal('<?= PUBLIC_PATH . 'espectaculos/masinfo/' . $espectaculo->id; ?>','')" role="button">
+        				<img width="15px" src="<?= PUBLIC_PATH ?>img/plus.png">
+        			</a>
+        		<?php
+				}*/
+				?>
+        	</div>
+		</div>
+<?php				
+			}
+?>

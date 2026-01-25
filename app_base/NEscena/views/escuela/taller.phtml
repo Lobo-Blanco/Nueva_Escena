@@ -1,0 +1,117 @@
+<section>
+<div class="container">
+<?php
+	// Mostramos el curso seleccionadojavascript:Wrapper('/NEscena2018/director')
+	// Ejecutamos la consulta
+	if (!$taller) {
+		echo "	<br />";
+		echo "<div class='cursos'><h3>ERROR: No se ha podido encontrar el taller que ha solicitado</h3></div";
+	} else {
+		// Si hay registros, listarlos
+		echo "<div class='section-title'>";
+		echo "<h2>" . mb_strtoupper($taller->nombre) ."</h2>";
+		echo "</div>";
+?>
+	<div class="panel pale-blue padding-left-right">
+		<div class="panel-heading">
+<?php
+		$semana = array("Lunes","Martes","Miércoles","Jueves","Viernes", "Sábado");
+		$mes=array("Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre");
+		$cadenas = explode("\n",$taller->texto);
+		$arrlength = count($cadenas);
+
+		$regex = "/%([^%]+)%/";
+		$texto = ""; $mode = 9;
+
+		for($x = 0; $x < $arrlength; $x++) {
+			$cadenas[$x] = rtrim($cadenas[$x]);
+			if (strlen($cadenas[$x]) > 0) {
+				if ($cadenas[$x] == "<lines>") {
+					if ($mode == 1) {
+						$texto .= "</p>\n";
+					} elseif ($mode == 2) {
+						$texto .= "</ul>\n";
+					}
+					$mode = 0;
+				} elseif ($cadenas[$x] == "<info>") {
+					$mode = 1;
+					$texto.= "<p>\n";
+				} elseif ($cadenas[$x] == "<list>") {
+					if ($mode == 2) {
+						$texto .= "</ul>\n";
+						$mode = 1;
+					} else {
+						$texto .= "<ul>\n";
+						$mode = 2;
+					}
+				} elseif ($cadenas[$x] == "<openelements>") {
+					$texto .= "<ul>\n";
+				} elseif ($cadenas[$x] == "<closeelements>") {
+					$texto .= "</ul>\n";
+				} else {
+					setlocale(LC_TIME, "es", "es_ES");
+					//$fechainicio = strftime('%A, %#d de %B de %Y', strtotime($taller->fechaInicio));
+					//$fechafin = strftime('%A, %#d de %B de %Y', strtotime($taller->fechaFin));
+					//$fechafino = strftime('%#d de %B de %Y (fecha orientativa)',strtotime($taller->fechaFin));
+					
+					$fechainicio = strftime('$W, %#d de $M de %Y', strtotime($taller->fechaInicio));
+					$fechafin = strftime('$W, %#d de $M de %Y', strtotime($taller->fechaFin));
+					$fechafino = strftime('%#d de $M de %Y (fecha orientativa)',strtotime($taller->fechaFin));
+					
+					$weekNumber = (int) strftime("%u", strtotime($taller->fechaInicio)) - 1;
+					$fechainicio = str_replace('$W', $semana[$weekNumber], $fechainicio);
+					$weekNumber = (int) strftime("%u", strtotime($taller->fechaFin)) - 1;
+					$fechafin = str_replace('$W', $semana[$weekNumber], $fechafin);
+
+					$monthNumber = (int) strftime("%m", strtotime($taller->fechaInicio)) - 1;
+					$fechainicio = str_replace('$M', $mes[$monthNumber], $fechainicio);
+					$monthNumber = (int) strftime("%m", strtotime($taller->fechaFin)) - 1;
+					$fechafin = str_replace('$M', $mes[$monthNumber], $fechafin);
+					$fechafino = str_replace('$M', $mes[$monthNumber], $fechafino);
+					
+					$horainicio =  strtotime($taller->horaInicio);
+					$horafin =  strtotime($taller->horaFin);
+					$diasemana = $semana[$taller->diasSemana];
+
+					$cadenas[$x] = str_replace('%fechainicio%', ucfirst($fechainicio), $cadenas[$x]);
+					$cadenas[$x] = str_replace('%fechafin%', ucfirst($fechafin), $cadenas[$x]);
+					$cadenas[$x] = str_replace('%fechafino%', ucfirst($fechafino), $cadenas[$x]);
+					$cadenas[$x] = str_replace('%horario%', $diasemana . ", de " . strftime('%H:%M', $horainicio) . " a " . strftime('%H:%M', $horafin) . " horas", $cadenas[$x]);
+					$cadenas[$x] = str_replace('%precio%', $taller->precioA . ' &euro;', $cadenas[$x]);
+					$cadenas[$x] = str_replace('%precio2%', $taller->precioB . ' &euro;', $cadenas[$x]);
+					$cadenas[$x] = str_replace('%profesor%', $taller->profesor, $cadenas[$x]);
+					$cadenas[$x] = preg_replace($regex, "<b>$1</b>", $cadenas[$x]);
+
+					switch ($mode) {
+						case 0:
+							$texto .= "<p>" . $cadenas[$x] . "</p>\n";
+							break;
+						case 1:
+							$texto .= $cadenas[$x] . "<br />\n";
+							break;
+						case 2:
+							$texto .= "\t<li style='margin-left: 15px;'>" . $cadenas[$x] . "</li>\n";
+							break;
+						case 9:
+							$texto .= $cadenas[$x] . "\n";
+							break;
+					}
+				}
+			}
+		}
+		if ($mode == 1) { $texto .= "</p>\n"; }
+		echo $texto;
+?>
+		</div>
+	</div>
+<?php
+	}
+
+?>
+	<div class="panel panel-default text-center">
+		<a class="btn btn-primary" style="color: #ffffff" href="<?= PUBLIC_PATH ?>escuela/seccion/<?= $seccion->id ?>">Volver atr&aacute;s</a>
+	</div>
+</div>
+</section>
+<script>page = ["<?= mb_strtoupper(stripslashes($taller->nombre),'utf-8') ?>", "<?= Router::get('route'); ?>"]</script>
+<?php if (Input::hasPost('ajax')) { View::template(NULL); } ?>

@@ -1,0 +1,31 @@
+<?php
+	$config = Config::get('privilegios.roles');
+	foreach ($config as $key => $v) {
+		$config[$key] = $key;
+	}
+
+	View::content();
+?>
+<form class="w3-form w3-margin-bottom" id="frmDatos" action="javascript:Wrapper('<?= PUBLIC_PATH ?>admin/usuarios/editar/<?php echo $usuarios->id ?>', 'frmDatos');">
+	<?= Form::hidden('usuarios.id'); ?>
+	<h4>Modificar un Usuario</h4>
+	<div class="w3-row">
+		<div class="w3-col m12 l12" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Nombre</b></label>
+			<?= Form::text('usuarios.nombre', 'class="w3-input w3-border"'); ?>
+		</div>
+	</div>
+	<div class="w3-row">
+		<div class="w3-col m6 l6" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>C&oacute;digo de usuario</b></label>
+			<?= Form::text('usuarios.coduser', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col m6 l6" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Privilegios</b></label>
+			<?= Form::select('usuarios.privilegio', $config, 'class="w3-input w3-border"'); ?>
+		</div>
+	</div>
+	<br>
+	<input type="submit" value="Modificar Usuario">
+	<input type="reset" value="Cancelar" onClick="javascript:Wrapper('*');"><br>
+<?= Form::close() ?>

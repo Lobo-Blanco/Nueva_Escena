@@ -1,0 +1,37 @@
+<?php View::content(); ?>
+<h2><?= $page_module ?></h2>
+<form class="w3-form w3-margin-bottom" id="frmDatos" action="javascript:Wrapper('<?= PUBLIC_PATH ?>administration/configuracion/config', 'frmDatos');">
+    <div class="w3-row">
+        <div class="w3-col m6 l6">
+            <h4>Configuración Básica</h4>
+            <div class="w3-col m9 l9" style="padding-right: 8px">
+                <label class="w3-label w3-text-blue"><b>Nombre del Proyecto</b></label>
+                <?= Form::text('application.name', 'class="w3-input w3-border"', Config::get('config.application.name')); ?>
+            </div>
+            <div class="w3-col m9 l9" style="padding-right: 8px">
+                <label class="w3-label w3-text-blue"><b>Timezone</b></label>
+                <?= Form::text('timezone', 'class="w3-input w3-border" readonly', ini_get('date.timezone')); ?>
+            </div>
+            <div class="w3-col m9 l9" style="padding-right: 8px">
+                <label class="w3-label w3-text-blue"><b>Proyecto en producción</b></label>
+                <?= Form::select('application.production', array('Off'=>'No', 'On'=>'Si'), 'class="w3-input w3-border"', Config::get('config.application.production')); ?>
+            </div>
+            <div class="w3-col m9 l9" style="padding-right: 8px">
+                <label class="w3-label w3-text-blue"><b>Entorno de conexión</b></label>
+                <?= Form::select('application.database', array('development'=>'Desarrollo', 'production'=>'Producción'), 'class="w3-input w3-border"', Config::get('config.application.database')); ?>
+            </div>
+        </div>
+        <div class="w3-col m6 l6">
+            <h4>Configuración Personalizada</h4>
+            <div class="w3-col m9 l9" style="padding-right: 8px">
+                <label class="w3-label w3-text-blue"><b>Sistema en mantenimiento</b></label>
+                <?= Form::select('application.inMaintenance', array('Off'=>'No', 'On'=>'Si'), 'class="w3-input w3-border"', Config::get('config.application.inMaintenance')); ?>
+                <label class="w3-label w3-text-blue"><b>IPs admitidas en mantenimiento</b></label>
+                <?= Form::text('application.IPs', 'class="w3-input w3-border"', Config::get('config.application.IPs')); ?>
+            </div>
+        </div>
+    </div>
+    <br />
+    <?= Form::submit("Guardar Configuración"); ?>
+    <?= Form::reset("Cancelar", "onClick='javascript:Wrapper(\"*\")'"); ?>
+</form>

@@ -1,0 +1,47 @@
+<?php View::content(); ?>
+<form class="w3-form" id="frmDatos" action="javascript:Wrapper('<?= PUBLIC_PATH ?>admin/espectaculos/editar/<?= $espectaculo->id ?>/<?= $page ?>', 'frmDatos');">
+	<?= Form::hidden('page', NULL, $page); ?>
+	<?= Form::hidden('espectaculo.id'); ?>
+	
+	<h3>Edición de Espectáculos</h3>
+	<div class="w3-row">
+		<div class="w3-col m12 l12">
+			<label class="w3-label w3-text-blue"><b>T&iacute;tulo</b></label>
+			<?= Form::text('espectaculo.titulo', 'class="w3-input w3-border"'); ?>
+		</div>
+	</div>
+	<div class="w3-row">
+		<div class="w3-col m6 l6" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Galeria</b></label>
+			<?= Form::dbSelect('espectaculo.galerias_id', 'nombre',null,'Ninguna','class="w3-select w3-border"',$espectaculo->galerias_id); ?>
+		</div>
+		<div class="w3-col m2 l2">
+			<label class="w3-label w3-text-blue"><b>Actual</b></label><br>
+			<?= Form::check('espectaculo.actual', 1, 'class="w3-check w3-border"', $espectaculo->actual); ?>
+		</div>
+		<div class="w3-col m4 l4">
+			<label class="w3-label w3-text-blue"><b>Tipo</b></label><br>
+			<?= Form::select('espectaculo.modo', array("En Cartelera","Anteriores","Otros"), 'class="w3-select w3-border"', "En Cartelera"); ?>
+		</div>
+	</div>
+	<br>
+	<div class="w3-bar w3-black">
+	  	<input type="button" class="w3-bar-item w3-btn" onclick="openTab('Sinopsis')" value="Sin&oacute;psis">
+  		<input type="button" class="w3-bar-item w3-btn" onclick="openTab('Reparto')" value="Reparto">
+  		<input type="button" class="w3-bar-item w3-btn" onclick="openTab('Ficha')" value="Ficha t&eacute;cnica">
+	</div>
+	<br>
+	<div id="Sinopsis" class="Tabbed">
+		<?= Form::textarea('espectaculo.sinopsis', 'class="w3-input w3-border" style="height:200px;"'); ?><br>
+	</div>
+	<div id="Reparto" class="Tabbed" style="display:none">
+		<?= Form::textarea('espectaculo.reparto', 'class="w3-input w3-border" style="height:200px;"'); ?><br>
+	</div>
+	<div id="Ficha" class="Tabbed" style="display:none">
+		<?= Form::textarea('espectaculo.fichatecnica', 'class="w3-input w3-border" style="height:200px;"'); ?><br>
+	</div>
+	<br>
+	<input type="submit" value="Guardar Cambios">
+	<input type="reset" value="Cancelar" onclick="javascript:Wrapper('*');">
+</form>
+

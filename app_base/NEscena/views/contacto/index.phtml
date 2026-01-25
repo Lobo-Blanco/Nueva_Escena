@@ -1,0 +1,25 @@
+<div id="contacto" class="contacto text-center">
+	<h3>M&Aacute;S INFORMACI&Oacute;N, PRESUPUESTOS Y CONTRATACI&Oacute;N EN:</h3>
+
+	<div class="panel panel-warning">
+		<div class="panel-heading">
+			<address>
+				<h3><b>Compañía de Teatro Nueva Escena</b></h3>
+				<hr />
+				<h4><b>Director: <u>Juan José Severo Huertas</u></b>&nbsp;<i class="glyphicon glyphicon-earphone">&nbsp;</i>616 723 219</h4>
+				<h4><b>Distribuci&oacute;n: <u>Lourdes Blanco Muñoz</u></b>&nbsp;<i class="glyphicon glyphicon-earphone">&nbsp;</i>650 069 498</h4>
+				<br>
+				<h4><i class="glyphicon glyphicon-globe">&nbsp;</i>www.nuevaescenateatro.com</h4>
+				<h4><i class="glyphicon glyphicon-envelope">&nbsp;</i>info@nuevaescenateatro.com</h4>
+			</address>
+		</div>
+	</div>
+
+	<button type="button" class="btn btn-primary btn-lg" onClick="javascript:loadModal('<?= PUBLIC_PATH . 'contacto/formulario/', '' ?>')">Contactar via email</button>
+</div>
+<script>
+	page = ["Contacto", "<?= Router::get('route'); ?>"]
+</script>
+<?php if (Input::hasPost('ajax')) {
+	View::template(NULL);
+} ?>

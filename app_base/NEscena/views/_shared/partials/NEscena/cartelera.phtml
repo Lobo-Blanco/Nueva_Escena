@@ -1,0 +1,30 @@
+<div class="container">
+    <div class="section-title">
+        <h2>ESPECTÁCULOS EN CARTELERA</h2>
+    </div>
+
+    <div class="content">
+        <div class="grid">
+<?php
+    $listar = (new Espectaculo)->modo(0);
+    
+    if ($listar) {
+        // Mostramos los registros
+        foreach ($listar as $espectaculo) {
+?>
+            <div class="grid-item">
+                <div class="member">
+                    <?php View::partial("NEscena/espectaculo", false, array("espectaculo" => $espectaculo)); ?>
+                </div>
+            </div>
+<?php
+        }
+    } else {
+?>
+<?php
+        echo "<p>No existen Espect&aacute;culos actualmente en cartelera</p>";
+    }
+?>
+        </div>
+    </div>
+</div>

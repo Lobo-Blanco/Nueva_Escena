@@ -1,0 +1,60 @@
+	<p><b>INFORMACI&Oacute;N PERSONAL<span class="float-end">Recordar mis datos <input type="checkbox" name="frmSalvar" checked></span></b></p>
+	<div class="row">
+		<div class="col-sm-6">
+			<div class="form-group">
+				<label for="alumno.NIF">D.N.I.</label>
+				<input class="form-control" name="alumno[NIF]" id="alumno_NIF" type="text" onFocus="cargarAlumno()" pattern="(([A-Z]{2})([-]?)([A-Z0-9]+))|((\d{8})([-]?)([A-Z]{1}))|(([X-Z]{1})([-]?)(\d{7})([-]?)([A-Z]{1}))|(([ABCDEFGHJKLMNPQRSUVW]{1})([-]?)(\d{8}))">
+			</div>
+		</div>
+		<div class="col-sm-6">
+			<div class="form-group">
+				<label for="alumno.FechaNacimiento">Fecha de nacimiento</label>
+				<!-- <input type ="text" class="form-control" name="alumno[FechaNacimiento]" id="alumno_FechaNacimiento" pattern="(\d{2})([/])(\d{2})([/])(\d{4})" onChange="javascript:preparaCursos();" placeholder="Fecha en formato dd/mm/aaaa" value=""> -->
+				<input type ="text" class="form-control" name="alumno[FechaNacimiento]" id="alumno_FechaNacimiento" pattern="(\d{2})([/])(\d{2})([/])(\d{4})" placeholder="Fecha en formato dd/mm/aaaa" value="">
+			</div>
+		</div>
+	</div>
+	<div class="form-group">
+		<label for="alumno.Nombre">Nombre y Apellidos&nbsp;<span style="color:red;">*</span></label>
+		<input class="form-control" name="alumno[Nombre]" id="alumno_Nombre" type="text">
+	</div>
+	<div class="form-group">
+		<label for="alumno.Direccion">Direcci&oacute;n</label>
+		<input class="form-control" name="alumno[Direccion]" id="alumno_Direccion" type="text">
+	</div>
+	<div class="form-group">
+		<label for="alumno.Localidad">Localidad</label>
+		<input class="form-control" name="alumno[Localidad]" id="alumno_Localidad" type="text">
+	</div>
+	<div class="row">
+		<div class="col-sm-6">
+			<div class="form-group">
+				<label for="alumno.Provincia">Provincia</label>
+				<input class="form-control" name="alumno[Provincia]" id="alumno_Provincia" type="text">
+			</div>
+		</div>
+		<div class="col-sm-6">
+			<div class="form-group">
+				<label for="alumno.CodPostal">C&oacute;digo Postal</label>
+				<input class="form-control" name="alumno[CodPostal]" id="alumno_CodPostal" pattern="(\d{5})" type="text">
+			</div>
+		</div>
+	</div>
+	<div class="row">
+		<div class="col-sm-6">
+			<div class="form-group">
+				<label for="alumno.TelMovil">Tel&eacute;fono M&oacute;vil&nbsp;<span style="color:red;">*</span></label>
+				<input class="form-control" name="alumno[TelMovil]" pattern="([67]\d{8})" id="alumno_TelMovil" type="text">
+			</div>
+		</div>
+		<div class="col-sm-6">
+			<div class="form-group">
+				<label for="alumno.TelFijo">Tel&eacute;fono Fijo</label>
+				<input class="form-control" name="alumno[TelFijo]" pattern="([89]\d{8})" id="alumno_TelFijo" type="text">
+			</div>
+		</div>
+	</div>
+	<div class="form-group">
+		<label for="alumno.email">Direcci&oacute;n de Email&nbsp;<span style="color:red;">*</span></label>
+		<input class="form-control" name="alumno[email]" id="alumno_email" pattern="([a-zA-Z0-9_\.\-])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+" type="text">
+	</div>

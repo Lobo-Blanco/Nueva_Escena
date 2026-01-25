@@ -1,0 +1,24 @@
+    <div class="container">
+        <div class="section-title">
+            <h2>Espacio Intergeneracional <span style="font-size: 1.5em;">eo</span></h2>
+        </div>
+
+        <div class="row portfolio-container">
+            <div class="col-lg-4 col-md-6 portfolio-item">
+                <div class="portfolio-img"><img src="<?= PUBLIC_PATH ?>img/espacio_eo/Logo.png" class="img-fluid" alt=""></div>
+                    <div class="portfolio-info">
+                    <h4>Espacio Intergeneracional <span style="font-size: 1.5em;">eo</span></h4>
+                    <a href="https://www.instagram.com/eoespacio/" target="_blank" class="details-link" title="Espacios eo"><i class="bx bx-link"></i></a>
+                </div>
+            </div>
+<?php
+    for ($index = 1; $index < 14; $index++){
+?>
+            <div class="col-lg-4 col-md-6 portfolio-item">
+                <div class="portfolio-img"><img src="<?= PUBLIC_PATH ?>img/espacio_eo/Foto_<?= $index ?>.jpg" class="img-fluid" alt=""></div>
+            </div>
+<?php
+    }
+?>    
+        </div>
+    </div>

@@ -1,0 +1,74 @@
+	<section id="pricing" class="pricing">
+    	<div class="container">
+
+        	<div class="section-title">
+          		<h2>Cursos</h2>
+<?php
+		if ($presenta) {
+			echo "<p>" . $presenta->texto . "</p>";
+		}
+
+if ($curso) {
+?>
+        	</div>
+<div class="row justify-content-center"> <!-- Elimina el style inline, usa clases de Bootstrap -->
+    <?php foreach ($secciones as $seccion) : ?>
+        <?php if ($seccion->talleres > 0) : ?>
+            <div class="col-lg-3 col-md-6 mb-4"> <!-- Cambié mt-4 por mb-4 para margen inferior -->
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-header border-0" style="padding: 0!important;">
+                        <h5 class="card-header d-flex align-items-center justify-content-center text-center" style="min-height: 90px; word-break: break-word;"><?= htmlspecialchars($seccion->nombre) ?></h5> <!-- Seguridad XSS -->
+                    </div>
+                    <div class="card-body">
+                        <div class="card-text">
+                            <?= htmlspecialchars_decode($seccion->texto) ?> <!-- Renderiza HTML seguro -->
+                        </div>
+                    </div>
+                    <div class="card-footer bg-white border-0 pt-0">
+                        <a href="<?= PUBLIC_PATH ?>escuela/seccion/<?= $seccion->id ?>" class="btn btn-primary w-100">
+                            Ver Talleres
+                        </a>
+                    </div>
+                </div>
+            </div>
+        <?php endif; ?>
+    <?php endforeach; ?>
+</div>
+			<br>
+			<div class="panel panel-default text-center">
+				<a href="<?= PUBLIC_PATH; ?>escuela/inscripcion/<?= $curso->anno; ?>" class="btn-buy">Formulario de inscripción</a>
+				<!-- <a href="<?= PUBLIC_PATH; ?>escuela/precios/<?= $curso->anno; ?>" class="btn-buy">Precios y Descuentos<brphp>Curso <?= $curso->anno ?>/<?= $curso->anno+1-2000 ?></a> -->
+				<a href="<?= PUBLIC_PATH; ?>escuela/precios/<?= $curso->anno; ?>" class="btn-buy">Precios <brphp>Curso <?= $curso->anno ?>/<?= $curso->anno+1-2000 ?></a>
+			</div>
+			<div class="panel panel-default text-center">
+<?php
+	if (is_file(FILE_PATH . "files/escuela/docs/CARTEL ESCUELA DE TEATRO CURSO " . $curso->anno . "-" . ($curso->anno+1) . ".pdf")) {
+?>
+			<a href="<?= PUBLIC_PATH; ?>files/escuela/docs/CARTEL ESCUELA DE TEATRO CURSO <?= $curso->anno ?>-<?= $curso->anno+1 ?>.pdf" class="btn-buy">title="Cartel del curso" target="_blank">Cartel del Curso<br><?= $curso->anno ?>/<?= $curso->anno+1-2000 ?></a>
+<?php
+	}
+?>
+<?php
+	if (is_file(FILE_PATH . "files/escuela/docs/FLYER ESCUELA DE TEATRO CURSO " . $curso->anno . "-" . ($curso->anno+1) . ".pdf")) {
+?>
+			><a href="<?= PUBLIC_PATH; ?>files/escuela/docs/FLYER ESCUELA DE TEATRO CURSO <?= $curso->anno ?>-<?= $curso->anno+1 ?>.pdf" class="btn-buy">title="Flyer del curso" target="_blank">Flyer del Curso<br><?= $curso->anno ?>/<?= $curso->anno+1-2000 ?></a>
+<?php
+	}
+?>
+			</div>
+			<div class="panel panel-default text-center">
+				<br>
+				<a class="btn" style="background-color: gray; color: white" href="javascript:loadModal('<?= PUBLIC_PATH; ?>escuela/LecturaTXT/normas.txt','')">Normas de Funcionamiento</a>
+				<a class="btn" style="background-color: gray; color: white" href="javascript:loadModal('<?= PUBLIC_PATH; ?>escuela/LecturaTXT/privado.txt','')">Política de privacidad</a>
+			</div>
+<?php
+} else {
+?>
+				<p>Aún no tenemos disponible información sobre los talleres del curso <?= $anno; ?>/<?= $anno+1; ?></p>
+			</div>
+</php>
+<?php
+}
+?>
+		</div>
+    </section>

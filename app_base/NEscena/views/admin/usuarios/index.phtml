@@ -1,0 +1,46 @@
+<?php
+//echo Router::get("module") . "<br>";
+//echo Router::get("controller") . "<br>";
+//echo Router::get("action") . "<br>";
+View::content();
+?>
+<?php if ($listUsuarios) { ?>
+    <h2>ADMINISTRACI&Oacute;N DE LA TABLA DE USUARIOS</h2>
+    <h3>Listado de Usuarios</h3>
+    <div class="w3-panel">
+	  	<input type="button" class="w3-btn w3-left" onClick="javascript:Wrapper('<?= PUBLIC_PATH; ?>admin/usuarios/agregar')" value="A&ntilde;adir nuevo Usuario">
+      <span class='w3-right'>Mostrando p&aacute;gina <?= $listUsuarios->current ?> de un total de <?= $listUsuarios->total ?></span>
+    </div>
+    <div class="w3-responsive">
+      <table class="w3-table-all">
+        <thead>
+          <tr class="w3-center">
+            <th class="w3-dark-grey w3-hover-black">Nombre</th>
+            <th class="w3-dark-grey w3-hover-black">C&oacute;digo de Usuario</th>
+            <th class="w3-dark-grey w3-hover-black">Privilegio</th>
+            <th class="w3-dark-grey w3-hover-black">Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+		<?php foreach ($listUsuarios->items as $item) { ?>
+          <tr>
+            <td><?= $item->nombre; ?></td>
+            <td><?= $item->coduser; ?></td>
+            <td><?= $item->privilegio; ?></td>
+            <td>
+              <a class="w3-btn w3-orange" href="javascript:Wrapper('<?= PUBLIC_PATH; ?>admin/usuarios/editar/<?= $item->id ?>')">Editar</a>
+              <a class="w3-btn w3-blue" href="javascript:Wrapper('<?= PUBLIC_PATH; ?>admin/usuarios/password/<?= $item->id ?>')">password</a>
+              <a class="w3-btn w3-red" href="javascript:Wrapper('<?= PUBLIC_PATH; ?>admin/usuarios/borrar/<?= $item->id ?>')" onClick="return confirm('Está seguro')">Eliminar</a>
+            </td>
+          </tr>
+		<?php }; ?>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="w3-center w3-large w3-padding-8 w3-text-indigo">
+    <?php View::partial('kumbia/digg', false, Array('page' => $listUsuarios, 'show' => 20, 'url' => 'admin/usuarios/index' )); ?>
+    </div>
+<?php } else { ?>
+    <?php Flash::error(">No existen Usuarios en la tabla"); ?>
+<?php } ?>

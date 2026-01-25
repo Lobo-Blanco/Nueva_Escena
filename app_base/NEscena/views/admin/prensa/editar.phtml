@@ -1,0 +1,52 @@
+<?php
+	View::content();
+    $prensa->fecha=Varios::date2mysql($prensa->fecha);
+?>
+<form class="w3-form w3-margin-bottom" id="frmDatos" action="javascript:Wrapper('<?= PUBLIC_PATH ?>admin/prensa/editar/<?php echo $prensa->id ?>', 'frmDatos');">
+	<?= Form::hidden('prensa.id'); ?>
+	<h4>Edici&oacute;n de recorte de prensa</h4>
+	<div class="w3-row">
+		<div class="w3-col m3 l3" style="padding-right: 8px">
+<?php
+			if (!empty($prensa->enlaceinterno) && is_file(FILE_PATH . "img/prensa/" . $prensa->enlaceinterno)) {
+?>
+				<img style="width:100%" class="w3-image" src="<?php echo PUBLIC_PATH . "img/prensa/" . $prensa->enlaceinterno; ?>">
+<?php
+			} else {
+
+				$text = '||No hay imagen cargada||para este recorte||de prensa.||';
+
+				$img = Text2image::createImage($text);
+				Text2image::saveAsJpg($img, 'NotPrensa', FILE_PATH . "img/");
+?>
+				<?= Form::submitImage("NotPrensa.jpg", "style='width:100%'' class='w3-image'") ?>
+<?php
+				unset($img);
+			}
+?>
+		</div>
+		<div class="w3-col m9 l9">
+			<div class="w3-row">
+				<div class="w3-col m12 l12">
+					<label class="w3-label w3-text-blue"><b>Titulo</b></label>
+					<?= Form::text('prensa.titulo', 'class="w3-input w3-border"'); ?><br>
+					<label class="w3-label w3-text-blue"><b>URL Externa</b></label>
+					<?= Form::textarea('prensa.enlaceexterno', 'class="w3-input w3-border" style="height:80px;"'); ?><br>
+					<label class="w3-label w3-text-blue"><b>Actividad a la que se refiere</b></label>
+					<?= Form::text('prensa.referido', 'class="w3-input w3-border"'); ?><br>
+				</div>
+				<div class="w3-col m2 l2" style="padding-right: 8px">
+					<label class="w3-label w3-text-blue"><b>Fecha</b></label>
+					<?= Form::date('prensa.fecha', 'class="w3-input w3-border"'); ?><br>
+				</div>
+				<div class="w3-col m10 l10">
+					<label class="w3-label w3-text-blue"><b>Fuente</b></label>
+					<?= Form::text('prensa.fuente', 'class="w3-input w3-border"'); ?><br>
+				</div>
+			</div>
+			<br>
+			<input type="submit" value="Modificar recorte">
+			<input type="reset" value="Cancelar" onClick="javascript:Wrapper('*');">
+		</div>
+	</div>
+<?= Form::close() ?>

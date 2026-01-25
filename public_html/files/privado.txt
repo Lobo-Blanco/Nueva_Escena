@@ -1,0 +1,34 @@
+<header>
+POLÍTICA DE PRIVACIDAD Y PROTECCIÓN DE DATOS DE LA ?COMPAÑÍA DE TEATRO NUEVA ESCENA?
+<body>
+<lines>
+"Nueva Escena" no cede en ningún caso los datos personales de los que dispone a terceros, salvo obligación legal.
+"Nueva Escena" utiliza los datos personales de los que dispone para:
+<list>
+Cumplir sus fines estatutarios de promoción y difusión del arte, la cultura y el teatro.
+Transmitir a sus miembros, colaboradores, alumnos, ex alumnos y personas interesadas información sobre las actividades de la Compañía y de la Escuela de Teatro "Nueva Escena". Siendo el único interés de "Nueva Escena" el compartir información y mantener informado a la mayor cantidad de personas posibles sobre las actividades, cursos, representaciones y proyectos que habitualmente lleva a cabo. Con el fin de promocionar el arte, la cultura y el teatro.
+En ningún caso "Nueva Escena" maneja datos personales de carácter sensible.
+En el caso de los datos bancarios de los alumnos y alumnas de la Escuela de Teatro "Nueva Escena", se utilizan exclusivamente para el cobro de las correspondientes mensualidades y solamente durante el período que se es alumno o alumna de "Nueva Escena".
+<list>
+<lines>
+"Nueva Escena" recaba los datos de los que dispone de la siguiente manera:
+<list>
+De bases de datos públicas (en el caso de instituciones y cargos públicos).
+Datos aportados por alumnos, ex alumnos, miembros, colaboradores y personas interesadas en general que mantienen o desean mantener algún tipo de relación con ?Nueva Escena?, bien por asistencia y participación en nuestros cursos, en nuestras actuaciones y en todo tipo de proyectos que organizamos y promovemos. y que se desarrollan dentro de los fines legales de "Nueva Escena".
+<list>
+<info>
+Cualquier persona puede pedirnos la cancelación de envío de información, solicitándolo a nuestro correo electrónico: info@nuevaescenateatro.com
+
+Los datos de Nueva Escena son:
+
+"Compañía de Teatro Nueva Escena".
+
+Domicilio Social: C/ Bajada Don Alonso, 5; P-2; 3º-2; 05003 ? Ávila
+CIF: G05147947
+Tlf: 616 723 219.
+Mail: <span class="w3-text-blue"><b>info@nuevaescenateatro.com</b></span>
+Página web: <span class="w3-text-blue"><b>www.nuevaescenateatro.com</b></span>
+Responsable del Tratamiento y custodia de los datos: Juan José Severo Huertas, Presidente de ?Nueva Escena?
+
+Cualquier persona puede presentar una reclamación ante la Autoridad de Control de la Agencia estatal de Protección de Datos.
+</body>

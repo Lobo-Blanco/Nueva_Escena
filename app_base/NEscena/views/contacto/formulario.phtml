@@ -1,0 +1,47 @@
+<!-- Modal content-->
+<div class="modal-content">
+	<div class="modal-header bg-info">
+		<h4 class="modal-title text-center">Contacto con Nueva Escena</h4>
+		<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar">
+			<span aria-hidden="true">&times;</span>
+		</button>
+	</div>
+	<div class="modal-body text-left">
+		<? echo Form::open("#", "post", "id='frmDatos'") ?>
+			<div class="form-group">
+				<? echo Form::label("Nombre&nbsp;<span style='color:red;'>*</span>", "frmNombre", "class='control-label'") ?>
+				<? echo Form::text("frmNombre", "class='form-control' placeholder='Su Nombre' oninput='javascript:cargarContacto()' required") ?>
+			</div>
+			<div class="form-group">
+				<? echo Form::label("email&nbsp;<span style='color:red;'>*</span>", "email", "class='control-label'") ?>
+				<? echo Form::text("email", "class='form-control' placeholder='Su email' required") ?>
+			</div>
+<?
+		if ($asunto) {
+?>
+			<div class="form-group">
+				<? echo Form::label("Asunto", "frmAsunto", "class='control-label'") ?>
+				<? echo Form::text("frmAsunto", "class='form-control' readonly", $asunto) ?>
+			</div>
+<?
+		} else {
+?>
+			<div class="form-group">
+				<? echo Form::label("Asunto&nbsp;<span style='color:red;'>*</span>", "frmAsunto", "class='control-label'") ?>
+				<? echo Form::text("frmAsunto", "class='form-control' placeholder='Asunto' required") ?>
+			</div>
+<?
+		}
+?>
+			<div class="form-group">
+				<? echo Form::label("Comentarios&nbsp;<span style='color:red;'>*</span>", "frmMensaje", "class='control-label'") ?>
+				<? echo Form::textarea("frmMensaje", "class='form-control' placeholder='Información adicional' rows='5' required") ?>
+			</div>
+		<? echo Form::close() ?>
+	</div>
+	<div class="modal-footer">
+		<? echo Form::button("Enviar mensaje&nbsp; &#10095;", "class='btn btn-primary' id='enviar' onClick='validarContacto(this)'") ?>
+		<button type="button" class="btn btn-info" onclick="clearContacto()">Borrar Campos</button>
+		<button type="button" class="btn btn-default" data-bs-dismiss="modal">Cerrar</button>
+	</div>
+</div>

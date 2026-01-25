@@ -1,0 +1,36 @@
+<?php 
+	View::content();
+
+	$orden = array();
+	$total=Load::Model("secciones")->count("conditions: cursos_id=".$idCurso);
+	for ($n=0; $n<$total ; $n++) $orden[]=$n;
+?>
+<form class="w3-form w3-margin-bottom" id="frmDatos" action="javascript:Wrapper('<?= PUBLIC_PATH ?>admin/secciones/agregar/<?php echo $idCurso ?>', 'frmDatos');">
+	<h4>Adici&oacute;n de Secciones al curso <?= $anno ?></h4>
+	<?= Form::hidden('secciones.cursos_id',null,$idCurso); ?>
+	<div class="w3-row">
+		<div class="w3-col m9 l9" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Nombre</b></label>
+			<?= Form::text('secciones.nombre', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col m1 l1">
+			<label class="w3-label w3-text-blue"><b>Talleres</b></label><br>
+			<?= Form::check('secciones.talleres', 1, 'class="w3-check w3-border"', true); ?>
+		</div>
+		<div class="w3-col m1 l1">
+			<label class="w3-label w3-text-blue"><b>Activo</b></label><br>
+			<?= Form::check('secciones.activo', 1, 'class="w3-check w3-border"', true); ?>
+		</div>
+		<div class="w3-col m1 l1">
+			<label class="w3-label w3-text-blue"><b>Orden</b></label>
+			<?= Form::select('secciones.orden', $orden, 'class="w3-select w3-border"'); ?>
+		</div>
+		<div class="w3-col m12 l12">
+			<label class="w3-label w3-text-blue"><b>Información</b></label>
+			<?= Form::textarea('secciones.texto', 'class="w3-input w3-border" style="height:200px;"'); ?><br>
+		</div>
+	</div>
+	<br>
+	<input type="submit" value="A&ntilde;adir Sección">
+	<input type="reset" value="Cancelar" onClick="javascript:Wrapper('*');">
+</form>

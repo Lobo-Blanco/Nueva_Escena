@@ -1,0 +1,57 @@
+<?php
+    if ($modo == 2) {
+        $page = "otras";
+        $texto = "Otras Actividades";
+    } else {
+        if ($modo == 0) {
+            $page = "cartelera";
+            $texto = "Espectáculos en Cartelera de la Compañia de Teatro 'Nueva Escena' S.L.";
+        } else {
+            $page = "anteriores";
+            $texto = "Espectáculos anteriores de la Compañia de Teatro 'Nueva Escena' S.L.";
+        }
+    }
+?>
+    <!-- ======= Breadcrumbs ======= -->
+    <section id="breadcrumbs" class="breadcrumbs">
+      <div class="container">
+
+        <ol>
+          <li><a href="<?php echo PUBLIC_PATH ?>#<?php echo $page ?>">Espectáculos</a></li>
+          <li>Espectáculos actuales</li>
+        </ol>
+        <h2><?php echo $texto ?></h2>
+
+      </div>
+    </section><!-- End Breadcrumbs -->
+
+    <section class="espectaculo">
+      <div class="container">
+        <div class="content">
+            <div class="grid">
+<?php
+	if ($listar) {
+    // Mostramos los registros
+        foreach ($listar as $espectaculo) {
+?>
+                <div class="grid-item">
+                    <div class="member">
+                        <?php View::partial("NEscena/espectaculo", false, array("espectaculo" => $espectaculo)); ?>
+                    </div>
+                </div>
+<?php
+        }
+    } else {
+?>
+<?php
+        if ($modo == 2) {
+            echo "<p>No existen Otras Actividades</p>";
+        } else {
+            echo "<p>No existen Espect&aacute;culos" . ($modo == 0 ? "de la compa&ntilde;ia de Teatro &quot;Nueva Escena&quot; S.L." : "de la Asociaci&oacute;n Cultural &quot;Nueva Escena&quot;") . "</p>";
+        }
+    }
+?>
+            </div>
+        </div>
+      </div>
+    </section>

@@ -1,0 +1,90 @@
+<?php View::content(); ?>
+<div class="container-fluid dw-shell-view">
+    <?= $page_module ."-". $page_title -"-".$set_title; ?>
+    <div class="btn-toolbar btn-toolbar-top">
+       <div class="btn-actions">
+            <?= Form::button("sistema/configuracion/config/", 'config', array('class'=>'btn-success'), 'asterisk', APP_AJAX); ?>
+            <?= Form::button("sistema/configuracion/routes/", 'routes', array('class'=>'btn-warning'), 'random', APP_AJAX); ?>
+            <?= Form::button("sistema/configuracion/databases/", 'databases', array('class'=>'btn-warning'), 'hdd', APP_AJAX); ?>
+            <!--
+            <div class="pull-right">
+                <?= Form::button("sistema/configuracion/reset/", 'reset', array('class'=>'btn-danger js-confirm', 'confirm-title'=>'Restarurar archivos de configuración', 'confirm-body'=>'Está seguro de querer restastaurar los archivos de configuración? <br />Recuerda que esta operación no se puede reversar.'), 'warning-sign', APP_AJAX); ?>
+            </div>
+            -->
+        </div>
+    </div>
+
+    <?= Form::open('', 'post', array('id'=>'form', 'class'=>'dw-validate', 'style-form'=>'form-horizontal')); ?>
+        <div class="row-fluid">
+            <div class="span1">&nbsp;</div>
+
+            <div class="span4">
+                <fieldset><legend>Configuración básica</legend>
+                    <?= Form::text('application.name', array('class'=>'input-required show-error'), $config['application']['name'], 'Nombre del proyecto:'); ?>
+                    <?= Form::text('application.timezone', array('class'=>'input-required show-error'), $config['application']['timezone'], 'Timezone:'); ?>
+                    <?= Form::select('application.production', array('Off'=>'No', 'On'=>'Si'), array('class'=>'input-required show-error'), $config['application']['production'], 'Proyecto en producción:'); ?>
+                    <?= Form::select('application.database', array('development'=>'Development', 'production'=>'Production'), array('class'=>'input-required show-error'), $config['application']['database'], 'Entorno de conexión:'); ?>
+                </fieldset>
+            </div>
+
+            <div class="span1">&nbsp;</div>
+            <div class="span4">
+                <?php //echo Form::fieldset("<a id='add-config' href='#form-add-config' class='btn' data-toggle='modal'><i class='icon-ok icon-expand'></i>Agregar configuración</a>"); ?>
+                <fieldset><legend>Configuración personalizada</legend>
+                <?php if(isset($config['custom'])) { ?>
+                    <?php foreach($config['custom'] as $campo => $valor): ?>
+                        <?php
+                        if($campo == 'app_logger' OR $campo=='app_office' OR $campo=='pag_min' OR $campo=='pag_med' OR $campo=='pag_max' OR $campo=='pag_ext') {
+                            continue;
+                        }
+                        ?>
+                        <?php
+                        switch ($campo) {
+                            case 'app_update':      $text = 'Sistema en mantenimiento';
+                                                    break;
+                            case 'app_update_time': $text = 'Tiempo de la mantenimiento';
+                                                    break;
+                            case 'app_version':     $text = 'Versión de la aplicación';
+                                                    break;
+                            case 'app_logger':      $text = 'Generar logs de la base de datos';
+                                                    break;
+                            case 'app_office':      $text = 'Manejo de sucursales de la empresa';
+                                                    break;
+                            case 'app_ajax':        $text = 'Cargar con AJAX';
+                                                    break;
+                            case 'app_local':       $text = 'La aplicación se encuentra en el localhost';
+                                                    break;
+                            case 'login_exclusion': $text = 'Nombre de usuarios excluidos';
+                                                    break;
+                            case 'datagrid':        $text = 'Cantidad de datos por página en los reportes';
+                                                    break;
+                            default:                $text = $campo;
+                                                    break;
+                        }
+                        ?>
+                        <?php if ( in_array($valor , array('On', 'Off')) ) {  ?>
+                            <?= Form::select("custom.$campo", array('Off'=>'No', 'On'=>'Si'), array('class'=>'input-required show-error'), $valor, ucfirst($text)); ?>
+                        <?php } else { ?>
+                            <?= Form::text("custom.$campo", array('class'=>'input-required show-error'), $valor, ucfirst($text)); ?>
+                        <?php } ?>
+                    <?php endforeach; ?>
+                <?php } ?>
+
+                <div id="append-config"></div>
+                <p>Los campos creados se definirán automáticamente al cargar el aplicativo y se almacenarán en el config.ini</p>
+                <p>Para eliminar una variable puede colocar el valor "delete-var" en el input.</p>
+
+                </Fieldset>
+
+            </div>
+        </div>
+
+        <div class="row-fluid">
+            <div class="form-actions">
+                <?= Form::submit('Guardar configuración', 'check'); ?>
+                <?= Form::button("Cancelar"); ?>
+            </div>
+        </div>
+
+    <?= Form::close(); ?>
+</div>

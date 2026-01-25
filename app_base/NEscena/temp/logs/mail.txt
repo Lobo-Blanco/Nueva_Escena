@@ -1,0 +1,500 @@
+[Wed, 27 Aug 25 17:34:06 +0000][MAIL] SMTP debug level 3; message: Connection: opening to mail.nuevaescenateatro.com:465, timeout=300, options=array (
+  'ssl' => 
+  array (
+    'verify_peer' => false,
+    'verify_peer_name' => false,
+    'allow_self_signed' => true,
+  ),
+)
+[Wed, 27 Aug 25 17:34:06 +0000][MAIL] SMTP debug level 3; message: Connection: opened
+[Wed, 27 Aug 25 17:36:51 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 
+[Wed, 27 Aug 25 17:36:51 +0000][MAIL] SMTP debug level 3; message: Connection: closing due to error
+[Wed, 27 Aug 25 17:36:51 +0000][MAIL] SMTP debug level 3; message: Connection: closed
+[Wed, 27 Aug 25 17:36:51 +0000][MAIL] SMTP debug level 3; message: SMTP connect() failed. https://github.com/PHPMailer/PHPMailer/wiki/Troubleshooting
+[Wed, 27 Aug 25 17:43:48 +0000][MAIL] SMTP debug level 3; message: Connection: opening to mail.nuevaescenateatro.com:587, timeout=300, options=array (
+  'ssl' => 
+  array (
+    'verify_peer' => false,
+    'verify_peer_name' => false,
+    'allow_self_signed' => true,
+  ),
+)
+[Wed, 27 Aug 25 17:43:48 +0000][MAIL] SMTP debug level 3; message: Connection: opened
+[Wed, 27 Aug 25 17:43:48 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 220-sxb1plzcpnl505752.prod.sxb1.secureserver.net ESMTP Exim 4.98.2 #2 Wed, 27 Aug 2025 10:43:48 -0700 
+220-We do not authorize the use of this system to transport unsolicited, 
+220 and/or bulk e-mail.
+
+[Wed, 27 Aug 25 17:43:48 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: EHLO www.nuevaescenateatro.com
+
+[Wed, 27 Aug 25 17:43:48 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 250-sxb1plzcpnl505752.prod.sxb1.secureserver.net Hello www.nuevaescenateatro.com [160.153.133.212]
+250-SIZE 52428800
+250-LIMITS MAILMAX=10 RCPTMAX=50000
+250-8BITMIME
+250-PIPELINING
+250-PIPECONNECT
+250-AUTH PLAIN LOGIN
+250-STARTTLS
+250 HELP
+
+[Wed, 27 Aug 25 17:43:48 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: STARTTLS
+
+[Wed, 27 Aug 25 17:43:48 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 220 TLS go ahead
+
+[Wed, 27 Aug 25 17:43:48 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: EHLO www.nuevaescenateatro.com
+
+[Wed, 27 Aug 25 17:43:48 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 250-sxb1plzcpnl505752.prod.sxb1.secureserver.net Hello www.nuevaescenateatro.com [160.153.133.212]
+250-SIZE 52428800
+250-LIMITS MAILMAX=10 RCPTMAX=50000
+250-8BITMIME
+250-PIPELINING
+250-PIPECONNECT
+250-AUTH PLAIN LOGIN
+250 HELP
+
+[Wed, 27 Aug 25 17:43:48 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: AUTH LOGIN
+
+[Wed, 27 Aug 25 17:43:48 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 334 VXNlcm5hbWU6
+
+[Wed, 27 Aug 25 17:43:48 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: [credentials hidden]
+[Wed, 27 Aug 25 17:43:48 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 334 UGFzc3dvcmQ6
+
+[Wed, 27 Aug 25 17:43:48 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: [credentials hidden]
+[Wed, 27 Aug 25 17:43:48 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 235 Authentication succeeded
+
+[Wed, 27 Aug 25 17:43:48 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: MAIL FROM:<info@nuevaescenateatro.com>
+
+[Wed, 27 Aug 25 17:43:48 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 250 OK
+
+[Wed, 27 Aug 25 17:43:48 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: RCPT TO:<nacor.blanco@gmail.com>
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 250 Accepted
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: DATA
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 354 Enter message, ending with "." on a line by itself
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Date: Wed, 27 Aug 2025 17:43:48 +0000
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: To: nacor.blanco@gmail.com
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: From: Administrador de Nueva Escena Teatro <info@nuevaescenateatro.com>
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Subject: Bienvenido a Nuestra Plataforma
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Message-ID: <lNRQaYhwoe7Erb3CtPzTadPpiQ7AZJD5V2PuePWA7c@www.nuevaescenateatro.com>
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: X-Mailer: PHPMailer 6.9.3 (https://github.com/PHPMailer/PHPMailer)
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: MIME-Version: 1.0
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Content-Type: multipart/alternative;
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:  boundary="b1=_lNRQaYhwoe7Erb3CtPzTadPpiQ7AZJD5V2PuePWA7c"
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Content-Transfer-Encoding: 8bit
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: --b1=_lNRQaYhwoe7Erb3CtPzTadPpiQ7AZJD5V2PuePWA7c
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Content-Type: text/plain; charset=UTF-8
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Content-Transfer-Encoding: 8bit
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     Bienvenido
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     ¡Bienvenido, Webmaster de Nueva Escena Teatro!
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     Te damos la bienvenida a nuestra plataforma.
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     Fecha de registro: 27/08/2025
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: --b1=_lNRQaYhwoe7Erb3CtPzTadPpiQ7AZJD5V2PuePWA7c
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Content-Type: text/html; charset=UTF-8
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Content-Transfer-Encoding: 8bit
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: <!DOCTYPE html>
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: <html>
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: <head>
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     <meta charset="UTF-8">
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     <title>Bienvenido</title>
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: </head>
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: <body>
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     <h1>¡Bienvenido, Webmaster de Nueva Escena Teatro!</h1>
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     <p>Te damos la bienvenida a nuestra plataforma.</p>
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     <p>Fecha de registro: 27/08/2025</p>
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: </body>
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: </html>
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: --b1=_lNRQaYhwoe7Erb3CtPzTadPpiQ7AZJD5V2PuePWA7c--
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:43:49 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: .
+
+[Wed, 27 Aug 25 17:43:50 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 250 OK id=1urKBZ-0000000GgYa-086u
+
+[Wed, 27 Aug 25 17:43:50 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: QUIT
+
+[Wed, 27 Aug 25 17:43:50 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 221 sxb1plzcpnl505752.prod.sxb1.secureserver.net closing connection
+
+[Wed, 27 Aug 25 17:43:50 +0000][MAIL] SMTP debug level 3; message: Connection: closed
+[Wed, 27 Aug 25 17:43:50 +0000][MAIL] SMTP debug level 3; message: Connection: opening to mail.nuevaescenateatro.com:587, timeout=300, options=array (
+  'ssl' => 
+  array (
+    'verify_peer' => false,
+    'verify_peer_name' => false,
+    'allow_self_signed' => true,
+  ),
+)
+[Wed, 27 Aug 25 17:43:50 +0000][MAIL] SMTP debug level 3; message: Connection: opened
+[Wed, 27 Aug 25 17:43:50 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 421 Too many concurrent SMTP connections from this IP address; please try again later.
+
+[Wed, 27 Aug 25 17:43:50 +0000][MAIL] SMTP debug level 3; message: Connection: closing due to error
+[Wed, 27 Aug 25 17:43:50 +0000][MAIL] SMTP debug level 3; message: Connection: closed
+[Wed, 27 Aug 25 17:43:50 +0000][MAIL] SMTP debug level 3; message: SMTP connect() failed. https://github.com/PHPMailer/PHPMailer/wiki/Troubleshooting
+[Wed, 27 Aug 25 17:52:20 +0000][MAIL] SMTP debug level 3; message: Connection: opening to mail.nuevaescenateatro.com:587, timeout=300, options=array (
+  'ssl' => 
+  array (
+    'verify_peer' => false,
+    'verify_peer_name' => false,
+    'allow_self_signed' => true,
+  ),
+)
+[Wed, 27 Aug 25 17:52:20 +0000][MAIL] SMTP debug level 3; message: Connection: opened
+[Wed, 27 Aug 25 17:52:20 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 220-sxb1plzcpnl505752.prod.sxb1.secureserver.net ESMTP Exim 4.98.2 #2 Wed, 27 Aug 2025 10:52:20 -0700 
+220-We do not authorize the use of this system to transport unsolicited, 
+220 and/or bulk e-mail.
+
+[Wed, 27 Aug 25 17:52:20 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: EHLO www.nuevaescenateatro.com
+
+[Wed, 27 Aug 25 17:52:20 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 250-sxb1plzcpnl505752.prod.sxb1.secureserver.net Hello www.nuevaescenateatro.com [160.153.133.212]
+250-SIZE 52428800
+250-LIMITS MAILMAX=10 RCPTMAX=50000
+250-8BITMIME
+250-PIPELINING
+250-PIPECONNECT
+250-AUTH PLAIN LOGIN
+250-STARTTLS
+250 HELP
+
+[Wed, 27 Aug 25 17:52:20 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: STARTTLS
+
+[Wed, 27 Aug 25 17:52:20 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 220 TLS go ahead
+
+[Wed, 27 Aug 25 17:52:20 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: EHLO www.nuevaescenateatro.com
+
+[Wed, 27 Aug 25 17:52:20 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 250-sxb1plzcpnl505752.prod.sxb1.secureserver.net Hello www.nuevaescenateatro.com [160.153.133.212]
+250-SIZE 52428800
+250-LIMITS MAILMAX=10 RCPTMAX=50000
+250-8BITMIME
+250-PIPELINING
+250-PIPECONNECT
+250-AUTH PLAIN LOGIN
+250 HELP
+
+[Wed, 27 Aug 25 17:52:20 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: AUTH LOGIN
+
+[Wed, 27 Aug 25 17:52:20 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 334 VXNlcm5hbWU6
+
+[Wed, 27 Aug 25 17:52:20 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: [credentials hidden]
+[Wed, 27 Aug 25 17:52:20 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 334 UGFzc3dvcmQ6
+
+[Wed, 27 Aug 25 17:52:20 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: [credentials hidden]
+[Wed, 27 Aug 25 17:52:20 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 235 Authentication succeeded
+
+[Wed, 27 Aug 25 17:52:20 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: MAIL FROM:<info@nuevaescenateatro.com>
+
+[Wed, 27 Aug 25 17:52:20 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 250 OK
+
+[Wed, 27 Aug 25 17:52:20 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: RCPT TO:<nacor.blanco@gmail.com>
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 250 Accepted
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: DATA
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 354 Enter message, ending with "." on a line by itself
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Date: Wed, 27 Aug 2025 17:52:20 +0000
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: To: nacor.blanco@gmail.com
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: From: Administrador de Nueva Escena Teatro <info@nuevaescenateatro.com>
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Subject: Bienvenido a Nuestra Plataforma
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Message-ID: <e47QtjcwH5TTi7BRQt4I8daHr1RdgZZMng7NTPopyE@www.nuevaescenateatro.com>
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: X-Mailer: PHPMailer 6.9.3 (https://github.com/PHPMailer/PHPMailer)
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: MIME-Version: 1.0
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Content-Type: multipart/alternative;
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:  boundary="b1=_e47QtjcwH5TTi7BRQt4I8daHr1RdgZZMng7NTPopyE"
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Content-Transfer-Encoding: 8bit
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: --b1=_e47QtjcwH5TTi7BRQt4I8daHr1RdgZZMng7NTPopyE
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Content-Type: text/plain; charset=UTF-8
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Content-Transfer-Encoding: 8bit
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     Bienvenido
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     ¡Bienvenido, Webmaster de Nueva Escena Teatro!
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     Te damos la bienvenida a nuestra plataforma.
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     Fecha de registro: 27/08/2025
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: --b1=_e47QtjcwH5TTi7BRQt4I8daHr1RdgZZMng7NTPopyE
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Content-Type: text/html; charset=UTF-8
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Content-Transfer-Encoding: 8bit
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: <!DOCTYPE html>
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: <html>
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: <head>
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     <meta charset="UTF-8">
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     <title>Bienvenido</title>
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: </head>
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: <body>
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     <h1>¡Bienvenido, Webmaster de Nueva Escena Teatro!</h1>
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     <p>Te damos la bienvenida a nuestra plataforma.</p>
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:     <p>Fecha de registro: 27/08/2025</p>
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: </body>
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: </html>
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: --b1=_e47QtjcwH5TTi7BRQt4I8daHr1RdgZZMng7NTPopyE--
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:21 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: .
+
+[Wed, 27 Aug 25 17:52:22 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 250 OK id=1urKJp-0000000GkEn-04aK
+
+[Wed, 27 Aug 25 17:52:22 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: QUIT
+
+[Wed, 27 Aug 25 17:52:22 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 221 sxb1plzcpnl505752.prod.sxb1.secureserver.net closing connection
+
+[Wed, 27 Aug 25 17:52:22 +0000][MAIL] SMTP debug level 3; message: Connection: closed
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 3; message: Connection: opening to mail.nuevaescenateatro.com:587, timeout=300, options=array (
+  'ssl' => 
+  array (
+    'verify_peer' => false,
+    'verify_peer_name' => false,
+    'allow_self_signed' => true,
+  ),
+)
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 3; message: Connection: opened
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 220-sxb1plzcpnl505752.prod.sxb1.secureserver.net ESMTP Exim 4.98.2 #2 Wed, 27 Aug 2025 10:52:23 -0700 
+220-We do not authorize the use of this system to transport unsolicited, 
+220 and/or bulk e-mail.
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: EHLO www.nuevaescenateatro.com
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 250-sxb1plzcpnl505752.prod.sxb1.secureserver.net Hello www.nuevaescenateatro.com [160.153.133.212]
+250-SIZE 52428800
+250-LIMITS MAILMAX=10 RCPTMAX=50000
+250-8BITMIME
+250-PIPELINING
+250-PIPECONNECT
+250-AUTH PLAIN LOGIN
+250-STARTTLS
+250 HELP
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: STARTTLS
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 220 TLS go ahead
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: EHLO www.nuevaescenateatro.com
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 250-sxb1plzcpnl505752.prod.sxb1.secureserver.net Hello www.nuevaescenateatro.com [160.153.133.212]
+250-SIZE 52428800
+250-LIMITS MAILMAX=10 RCPTMAX=50000
+250-8BITMIME
+250-PIPELINING
+250-PIPECONNECT
+250-AUTH PLAIN LOGIN
+250 HELP
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: AUTH LOGIN
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 334 VXNlcm5hbWU6
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: [credentials hidden]
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 334 UGFzc3dvcmQ6
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: [credentials hidden]
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 235 Authentication succeeded
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: MAIL FROM:<info@nuevaescenateatro.com>
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 250 OK
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: RCPT TO:<juanjosevero@hotmail.com>
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 250 Accepted
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: DATA
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 354 Enter message, ending with "." on a line by itself
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Date: Wed, 27 Aug 2025 17:52:23 +0000
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: To: juanjosevero@hotmail.com
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: From: Administrador de Nueva Escena Teatro <info@nuevaescenateatro.com>
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Subject: Nuevo mensaje de contacto - 27/08/2025 17:52
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Message-ID: <Qeji2tyv4L5vmz3FM3Bll8ZJkHfx0QYm2YnajNl3o@www.nuevaescenateatro.com>
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: X-Mailer: PHPMailer 6.9.3 (https://github.com/PHPMailer/PHPMailer)
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: MIME-Version: 1.0
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Content-Type: multipart/alternative;
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:  boundary="b1=_Qeji2tyv4L5vmz3FM3Bll8ZJkHfx0QYm2YnajNl3o"
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Content-Transfer-Encoding: 8bit
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: --b1=_Qeji2tyv4L5vmz3FM3Bll8ZJkHfx0QYm2YnajNl3o
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Content-Type: text/plain; charset=us-ascii
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:             Nuevo mensaje de contacto
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:             Nombre: Webmaster de Nueva Escena Teatro
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:             Email: nacor.blanco@gmail.com
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:             Mensaje:
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:             Prueba de correo para Juanjo
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:         
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: --b1=_Qeji2tyv4L5vmz3FM3Bll8ZJkHfx0QYm2YnajNl3o
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: Content-Type: text/html; charset=us-ascii
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:             <h2>Nuevo mensaje de contacto</h2>
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:             <p><strong>Nombre:</strong> Webmaster de Nueva Escena Teatro</p>
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:             <p><strong>Email:</strong> nacor.blanco@gmail.com</p>
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:             <p><strong>Mensaje:</strong></p>
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:             <p>Prueba de correo para Juanjo</p>
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER:         
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: --b1=_Qeji2tyv4L5vmz3FM3Bll8ZJkHfx0QYm2YnajNl3o--
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: 
+
+[Wed, 27 Aug 25 17:52:23 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: .
+
+[Wed, 27 Aug 25 17:52:24 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 250 OK id=1urKJr-0000000GkG0-1KSI
+
+[Wed, 27 Aug 25 17:52:24 +0000][MAIL] SMTP debug level 1; message: CLIENT -> SERVER: QUIT
+
+[Wed, 27 Aug 25 17:52:24 +0000][MAIL] SMTP debug level 2; message: SERVER -> CLIENT: 221 sxb1plzcpnl505752.prod.sxb1.secureserver.net closing connection
+
+[Wed, 27 Aug 25 17:52:24 +0000][MAIL] SMTP debug level 3; message: Connection: closed

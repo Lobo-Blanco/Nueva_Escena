@@ -1,0 +1,46 @@
+<?php header('Access-Control-Allow-Origin: ' . PUBLIC_PATH); ?>
+<!DOCTYPE html>
+<html lang="en">
+
+<?php View::partial("head") ?>
+
+<body>
+
+  <!-- ======= Header ======= -->
+  <header id="header" class="d-flex align-items-center header-inner-pages">
+    <div class="container-fluid d-flex align-items-center justify-content-lg-between">
+
+      <?php View::partial("navigator", false, array('main' => false)) ?>
+
+    </div>
+  </header><!-- End Header -->
+
+  <main id="main">
+    <?php View::content() ?>
+  
+      <!-- The Modal -->
+    <div class="modal" id="idModal">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <!-- Modal Header -->
+          <div id="modalHeader" class="modal-header"></div>
+          <!-- Modal body -->
+          <div id="modalContent" class="modal-body"></div>
+        </div>
+      </div>
+    </div>
+  </main><!-- End #main -->
+
+  <!-- ======= Footer ======= -->
+  <footer id="footer">
+    <?php View::partial("copyright") ?>
+  </footer><!-- End Footer -->
+
+  <div id="preloader"></div>
+  <a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <?php View::partial("foot") ?>
+
+</body>
+
+</html>

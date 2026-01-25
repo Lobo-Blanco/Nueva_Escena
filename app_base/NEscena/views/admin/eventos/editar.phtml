@@ -1,0 +1,49 @@
+<?php 
+	View::content();
+    $evento->inicial=Varios::date2mysql($evento->inicial);
+    $evento->fecha=Varios::date2mysql($evento->fecha);
+?>
+<form class="w3-form w3-margin-bottom" id="frmDatos" action="javascript:Wrapper('<?= PUBLIC_PATH ?>admin/eventos/editar/<?= $evento->id ?>/<?= $page ?>', 'frmDatos');">
+	<?= Form::hidden('page', NULL, $page); ?>
+	<?= Form::hidden('evento.id'); ?>
+	
+	<h4>Modificar un evento</h4>
+	<div class="w3-row">
+		<div class="w3-col m3 l3" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Fecha inicial del evento</b></label>
+			<?= Form::date('evento.inicial', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col m3 l3" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Fecha final del evento</b></label>
+			<?= Form::date('evento.fecha', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col m2 l2" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Hora del evento</b></label>
+			<?= Form::time('evento.hora', 'class="w3-input w3-border"'); ?>
+		</div>
+		<div class="w3-col s2 m1 l1" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Gest.</b></label><br>
+			<?= Form::check('evento.gestionado', 1, 'class="w3-check w3-border" onChange="javascript:document.getElementById(\'evento_entradas\').disabled=!this.checked;"',$evento->gestionado); ?>
+		</div>
+		<div class="w3-col s2 m2 l2" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Entradas Disp.</b></label>
+			<?= Form::number('evento.entradas', 'class="w3-input w3-border"' . ($evento->gestionado ? '' : ' disabled')); ?>
+		</div>
+		<div class="w3-col s2 m1 l1">
+			<label class="w3-label w3-text-blue"><b>Act.</b></label><br>
+			<?= Form::check('evento.activo', 1, 'class="w3-check w3-border"', $evento->activo); ?>
+		</div>
+	</div>
+	<div class="w3-row">
+		<div class="w3-col m12 l12">
+			<label class="w3-label w3-text-blue"><b>Lugar del evento</b></label>
+			<?= Form::text('evento.donde', 'class="w3-input w3-border"'); ?><br>
+			<label class="w3-label w3-text-blue"><b>Texto Corto</b></label>
+			<?= Form::text('evento.textocorto', 'class="w3-input w3-border"'); ?><br>
+			<label class="w3-label w3-text-blue"><b>Texto Largo</b></label>
+			<?= Form::textarea('evento.textolargo', 'class="w3-input w3-border" style="height:200px;"'); ?><br>
+			<input type="submit" value="Modificar evento">
+			<input type="reset" value="Cancelar" onClick="javascript:Wrapper('*');"><br>
+		</div>
+	</div>
+<?= Form::close() ?>

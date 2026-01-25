@@ -1,0 +1,26 @@
+<?php View::content(); ?>
+<form class="w3-form w3-margin-bottom" id="frmDatos" action="javascript:Wrapper('<?= PUBLIC_PATH ?>admin/prensa/agregar', 'frmDatos');">
+	<h4>Añadir recorte de prensa</h4>
+
+	<div class="w3-row">
+		<div class="w3-col m12 l12">
+			<label class="w3-label w3-text-blue"><b>Titulo</b></label>
+			<?= Form::text('prensa.titulo', 'class="w3-input w3-border"'); ?><br>
+			<label class="w3-label w3-text-blue"><b>URL Externa</b></label>
+			<?= Form::textarea('prensa.enlaceexterno', 'class="w3-input w3-border" style="height:80px;"'); ?><br>
+			<label class="w3-label w3-text-blue"><b>Actividad a la que se refiere</b></label>
+			<?= Form::text('prensa.referido', 'class="w3-input w3-border"'); ?><br>
+		</div>
+		<div class="w3-col m2 l2" style="padding-right: 8px">
+			<label class="w3-label w3-text-blue"><b>Fecha</b></label>
+			<?= Form::date('prensa.fecha', 'class="w3-input w3-border"'); ?><br>
+		</div>
+		<div class="w3-col m10 l10">
+			<label class="w3-label w3-text-blue"><b>Fuente</b></label>
+			<?= Form::text('prensa.fuente', 'class="w3-input w3-border"'); ?><br>
+		</div>
+	</div>
+	<br>
+	<input type="submit" value="Guardar cambios">
+	<input type="reset" value="Cancelar" onClick="javascript:Wrapper('*');">
+<?= Form::close() ?>

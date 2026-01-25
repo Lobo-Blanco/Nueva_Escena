@@ -1,0 +1,34 @@
+<?php
+	View::content();
+//echo $cursos->banner;
+//echo " - " . (is_null($cursos->banner) ? "Si" : "No") . "<br>";
+//echo FILE_PATH . 'img/cursos/' . $cursos->banner;
+//echo " - " . (is_file(FILE_PATH . 'img/cursos/' . $cursos->banner) ? "Si" : "No");
+	// Verificamos que haya alguna banner y la mostramos para borrar
+	if (!is_null($cursos->banner) && is_file(FILE_PATH . 'img/escuela/' . $cursos->banner)) {
+?>
+<form class="w3-form w3-margin-bottom" id="frmDatos" action="javascript:Wrapper('<?= PUBLIC_PATH ?>admin/cursos/banner/<?php echo $cursos->id ?>', 'frmDatos');">
+	<?= Form::hidden('borrar', NULL, 'SI') //para saber si se envió el form ?>
+	<?= Form::submit('Eliminar banner') ?>
+	<?= Form::button('Cancelar', 'onClick="javascript:Wrapper(\'*\');"') ?>
+	<?= Form::submitImage("escuela/" . $cursos->banner, "style='width:100%' class='w3-image'") ?>
+	<?= Form::submit('Eliminar banner') ?>
+	<?= Form::button('Cancelar', 'onClick="javascript:Wrapper(\'*\');"') ?>
+<?= Form::close() ?>
+<?php
+	} else {
+?>
+<form enctype="multipart/form-data" class="w3-form w3-margin-bottom" id="frmDatos" action="javascript:Upload('<?= PUBLIC_PATH ?>admin/cursos/banner/<?php echo $cursos->id ?>', 'frmDatos');">
+	<?= Form::hidden('borrar', NULL, 'NO') //para saber si se envió el form ?>
+	<div class="w3-row">
+		<div class="w3-col m12 l12">
+			<label class="w3-label w3-text-blue"><b>Imagen</b></label>
+		    <input type="file" id="banner" name="banner" class="w3-input w3-border">
+			<?= Form::submit('Subir imagen') ?>
+			<?= Form::reset('Cancelar', 'onClick="javascript:Wrapper(\'*\');"') ?>
+		</div>
+	</div>
+</form>
+<?php
+	}
+?>

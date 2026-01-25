@@ -1,0 +1,380 @@
+<?php
+function breakLine($texto, $chars) {
+	if (strpos($texto, " ")+0 == 0) {
+		return ($texto);
+	}
+
+	$pos = 0;
+
+	while (strlen($texto) > $chars) {
+		// Pillo los caracteres pedidos
+		$preString = substr($texto,0,$chars);
+		// Y marco los que sobran
+		$resto = substr($texto,$chars);
+		// Busco un espacio en blanco en los caracteres pedidos
+		$len = strrpos($preString," ");
+		// Guardo la cadena
+		$posString[$pos++] = substr($preString,0,$len);
+		$texto = substr($preString,$len+1) . $resto;
+	}
+
+	$posString[$pos] = $texto;
+	return ($posString);
+}
+
+include APP_PATH . "extensions/helpers/imprimeTXT.php";
+
+require_once VENDOR_PATH . "fpdf/fpdf.php";
+
+class PDF extends FPDF {
+	// Cabecera de página
+	function Header() {
+	    // Logo
+	    $this->Image(FILE_PATH . 'img/LogoNuevaEscena.jpg',10,8,24);
+	    // Arial bold 15
+	    $this->SetFont('Arial','',14);
+	    // Movernos a la derecha
+	    $this->SetXY(130, 20);
+	    // Título
+	    $this->Cell(30,5,utf8_decode('COMPAÑÍA DE TEATRO "NUEVA ESCENA"'),0,1,'C');
+		$this->SetX(130);
+	    $this->SetFont('Arial','',10);
+	    $this->SetTextColor(0,0,255);
+	    $this->Cell(30,5,'www.nuevaescenateatro.com',0,1,'C');
+		$this->SetX(130);
+	    $this->Cell(30,5,'info@nuevaescenateatro.com',0,1,'C');
+	    $this->SetTextColor(0);
+		$this->SetX(130);
+	    $this->Cell(30,5,'Tlf: 616 723 219',0,0,'C');
+	    // Salto de línea
+	    $this->Ln(30);
+	}
+
+	// Pie de página
+	function Footer() {
+	    // Posición: a 1,5 cm del final
+	    $this->SetY(-15);
+	    // Arial italic 8
+	    $this->SetFont('Arial','I',8);
+	    // Número de página
+	    $this->Cell(0,10,utf8_decode('Página ').$this->PageNo().'/{nb}',0,0,'C');
+	}
+
+    //MultiCell with bullet
+    function MultiCellBlt($w, $h, $blt, $txt, $border=0, $align='J', $fill=false) {
+        //Get bullet width including margins
+        $blt_width = $this->GetStringWidth($blt)+$this->cMargin*2;
+
+        //Save x
+        $bak_x = $this->x;
+
+        //Output bullet
+        $this->Cell($blt_width,$h,$blt,0,'',$fill);
+
+        //Output text
+        $this->MultiCell($w-$blt_width,$h,$txt,$border,$align,$fill);
+
+        //Restore x
+        $this->x = $bak_x;
+    }
+}
+
+// Creación del objeto de la clase heredada
+$pdf = new PDF();
+$pdf->AliasNbPages();
+$pdf->AddPage();
+
+// Pongo el recuadro informativo
+$pdf->SetFont('Arial','',14);
+$pdf->SetX(30);
+$pdf->MultiCell(150,6,'ESCUELA DE TEATRO "NUEVA ESCENA"' . chr(10) . 'CURSO REGULAR ' . $anno . "/" . sprintf('%02u',$anno+1-2000) . chr(10) . utf8_decode('FICHA DE INSCRIPCIÓN'),1,'C');
+
+// Datos Alumno
+$pdf->SetY(100);
+$pdf->SetFont('Arial','B',12);
+$pdf->Cell(80,8,'DATOS PERSONALES DEL ALUMNO:',0,1);
+$pdf->SetFont('Arial','',12);
+$pdf->Cell(50,8,'Nombre y Apellidos:',0,0);
+$pdf->Cell(0,8,utf8_decode($alumno->Nombre),0,1);
+$pdf->Cell(50,8,utf8_decode('Dirección:'),0,0);
+$pdf->Cell(0,8,utf8_decode($alumno->Direccion),0,1);
+$pdf->Cell(50,8,'Localidad:',0,0);
+$pdf->Cell(0,8,utf8_decode($alumno->Localidad),0,1);
+$pdf->Cell(50,8,'Provincia:',0,0);
+$pdf->Cell(0,8,utf8_decode($alumno->Provincia),0,1);
+$pdf->Cell(50,8,utf8_decode('Código Postal:'),0,0);
+$pdf->Cell(0,8,$alumno->CodPostal,0,1);
+$pdf->Cell(50,8,utf8_decode('Teléfono Fijo:'),0,0);
+$pdf->Cell(0,8,$alumno->TelFijo,0,1);
+$pdf->Cell(50,8,utf8_decode('Teléfono Móvil:'),0,0);
+$pdf->Cell(0,8,$alumno->TelMovil,0,1);
+$pdf->Cell(50,8,'Fecha de Nacimiento:',0,0);
+$pdf->Cell(0,8,Varios::date2mysql($alumno->FechaNacimiento),0,1);
+$pdf->Cell(50,8,'D.N.I.: ',0,0);
+$pdf->Cell(0,8,$alumno->NIF,0,1);
+$pdf->Cell(50,8,utf8_decode('Correo Electrónico:'),0,0);
+$pdf->Cell(0,8,$alumno->email,0,1);
+/* 
+$pdf->Ln(4);
+$pdf->SetFont('Arial','B',12);
+$pdf->Cell(80,8,'DATOS BANCARIOS PARA EL COBRO DE LAS MENSUALIDADES:',0,1);
+$pdf->SetFont('Arial','',12);
+$pdf->Cell(50,8,'Titular de la Cuenta:',0,0);
+$pdf->Cell(0,8,utf8_decode($alumno->TitularIBAN),0,1);
+$pdf->Cell(50,8,'NIF/CIF:',0,0);
+$pdf->Cell(0,8,$alumno->CIFTitular,0,1);
+$pdf->Cell(50,8,'IBAN:',0,0);
+$pdf->Cell(0,8,$alumno->IBAN,0,1);
+*/
+$pdf->Ln(4);
+$pdf->SetFont('Arial','B',12);
+$pdf->Cell(80,8,'PARA MENORES DE EDAD:',0,1);
+$pdf->SetFont('Arial','',12);
+$pdf->Cell(70,8,'Nombre del Padre/Madre/Tutor:',0,0);
+$pdf->Cell(0,8,utf8_decode($alumno->NomTutor),0,1);
+$pdf->Cell(50,8,utf8_decode('Teléfonos de contacto:'),0,0);
+$pdf->Cell(0,8,$alumno->TelTutor,0,1);
+$pdf->Cell(50,8,utf8_decode('Correo Electrónico:'),0,0);
+$pdf->Cell(0,8,$alumno->EmailTutor,0,1);
+
+$pdf->AddPage();
+$pdf->Cell(50,8,'GRUPO EN EL QUE SE MATRICULA:',0,1);
+$pdf->SetX(20);
+
+$edades = array("Niños y Niñas de Educación Primaria", "Alumnos de ESO y BACHILLERATO", "Jóvenes y Adultos", "Todas las edades", "Mayores de 65 años y personas con movilidad reducida");
+$semana = array("Lunes","Martes","Miércoles","Jueves","Viernes", "Sábado");
+
+Load::Models("talleres");
+Load::Models("secciones");
+
+$cursoRegular = (new Talleres)->find("conditions: cursos_id=" . $idCurso . " and pago and activo and profesor is not null", "group: secciones_id", "columns: secciones_id");
+
+if (!$cursoRegular) {
+	echo "<h3>ERROR: No hay talleres en este curso</h3>";
+} else {
+	foreach ($cursoRegular as $bloque) {
+		$seccion = (new Secciones)->find("conditions: id = " . $bloque->secciones_id, "columns: nombre")[0];
+		$talleres = (new Talleres)->find("order: orden","conditions: activo and secciones_id = " . $bloque->secciones_id);
+
+		$pdf->SetFont('Arial','B',14);
+
+		$pdf->Cell(160,8,strtoupper(utf8_decode($seccion->nombre)),0,1);
+		$pdf->SetX(20);
+
+		foreach ($talleres as $taller) {
+			$horainicio =  strtotime($taller->horaInicio);
+			$horafin =  strtotime($taller->horaFin);
+			$diasemana = $semana[$taller->diasSemana];
+			setlocale(LC_TIME, "es", "es_ES");
+
+			$horario = $diasemana . ", de " . strftime('%H,%M', $horainicio) . " a " . strftime('%H,%M', $horafin) . " h.";
+			//$texto = utf8_decode($taller->nombre . ": " . $edades[$taller->edad] . ". " . $horario);
+			$texto = utf8_decode($taller->nombre . " (" . $horario . ")");
+
+			$pdf->SetFont('Arial','',10);
+
+			$lineas = breakLine($texto,100);
+			if (count($lineas) > 1) {
+				$pdf->Cell(160,8,$lineas[0],0,0);
+			} else {
+				$pdf->Cell(160,8,$texto,0,0);
+			}
+
+			if ((new TallerAlumno)->exists("alumnos_id=" . $alumno->id . " and talleres_id=" . $taller->id)) {
+				// Buscamos el taller
+				$pdf->Cell(5,8,"X",1,1);
+			} else {
+				$pdf->Cell(5,8," ",1,1);
+			}
+			$pdf->SetX(20);
+
+				if (count($lineas) > 1) {
+					for ($x = 1; $x < count($lineas); $x++) {
+						$pdf->Cell(160,8,$lineas[$x],0,1);
+						$pdf->SetX(20);
+					}
+				}
+		}
+	}
+}
+
+$cursoNoRegular = (new Talleres)->find("conditions: cursos_id=" . $idCurso . " and pago > 1 and activo and profesor is not null", "group: secciones_id", "columns: secciones_id");
+
+if ($cursoNoRegular) {
+	foreach ($cursoRegular as $bloque) {
+		$seccion = (new Secciones)->find("conditions: id = " . $bloque->secciones_id, "columns: nombre")[0];
+		$talleres = (new Talleres)->find("order: orden","conditions: activo and secciones_id = " . $bloque->secciones_id);
+
+		$pdf->SetFont('Arial','B',14);
+
+		$pdf->Cell(160,8,strtoupper($seccion->nombre),0,1);
+		$pdf->SetX(20);
+
+		foreach ($talleres as $taller) {
+			$horainicio =  strtotime($taller->horaInicio);
+			$horafin =  strtotime($taller->horaFin);
+			$diasemana = $semana[$taller->diasSemana];
+			setlocale(LC_TIME, "es", "es_ES");
+
+			$horario = "(Fechas y horarios a concretar)";
+			//$texto = ucWords($taller->nombre . ": " . $edades[$taller->edad] . ". " . $horario);
+			$texto = utf8_decode($taller->nombre . " (" . $horario . ")");
+
+			$pdf->SetFont('Arial','',10);
+
+			$lineas = breakLine($texto,100);
+			if (count($lineas) > 1) {
+				$pdf->Cell(160,8,$lineas[0],0,0);
+			} else {
+				$pdf->Cell(160,8,$texto,0,0);
+			}
+
+			if ((new TallerAlumno)->exists("alumnos_id=" . $alumno->id . " and talleres_id=" . $taller->id)) {
+				$pdf->Cell(5,8,"X",1,1);
+			} else {
+				$pdf->Cell(5,8," ",1,1);
+			}
+			$pdf->SetX(20);
+
+			if (count($lineas) > 1) {
+				for ($x = 1; $x < count($lineas); $x++) {
+					$pdf->Cell(160,8,$lineas[$x],0,1);
+					$pdf->SetX(20);
+				}
+			}
+		}
+	}
+}
+
+// Salto de línea
+$pdf->SetFont('Arial','',12);
+$pdf->Ln(5);
+$pdf->Line($pdf->GetX(), $pdf->GetY(),$pdf->GetX()+190,$pdf->GetY());
+$pdf->Ln(5);
+$pdf->Cell(50,8,'ESTUDIOS REALIZADOS:',0,1);
+$pdf->MultiCell(0,8,utf8_decode($alumno->Educacion),0,1);
+$pdf->Cell(50,8,'EXPERIENCIA TEATRAL: ',0,1);
+$pdf->MultiCell(0,8,utf8_decode($alumno->Experiencia),0,1);
+$pdf->Cell(50,8,'OBSERVACIONES:',0,1);
+$pdf->MultiCell(0,8,utf8_decode($alumno->Observaciones),0,1);
+$pdf->Ln(5);
+$pdf->Cell(0,8,utf8_decode('(X) CONOZCO Y ACEPTO LAS NORMAS DE FUNCIONAMIENTO DE LA ESCUELA DE TEATRO'),0,1);
+$pdf->Cell(0,8,utf8_decode('     "NUEVA ESCENA"'),0,1);
+$pdf->Cell(0,8,utf8_decode('(X) CONOZCO Y ACEPTO LA POLÍTICA DE PRIVACIDAD DE DATOS PERSONALES DE LA'),0,1);
+$pdf->Cell(0,8,utf8_decode('     ESCUELA DE TEATRO "NUEVA ESCENA"'),0,1);
+
+//formatText(FILE_PATH . "files/normas.txt", $pdf);
+//formatText(FILE_PATH . "files/privado.txt", $pdf);
+
+// Preparo el fichero PDF
+// $doc = $pdf->Output('', 'S');  ---> 1
+// Genere un nombre de fichero temporal
+$file = tempnam(FILE_PATH . 'temp', 'FichaCurso_');
+
+// Le pongo extensión PDF
+rename($file, $file.'.pdf');
+$file .= '.pdf';
+// Meto el contenido de $doc en ese fichero
+// file_put_contents($file, $doc);  ----> 1
+// Guardar el PDF en un fichero
+$pdf->Output($file, 'F');
+
+require VENDOR_PATH . "autoload.php";
+
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\SMTP;
+use PHPMailer\PHPMailer\Exception;
+
+$mail = new PHPMailer();
+$mail->setLanguage("es");
+$mail->CharSet = 'UTF-8';
+$mail->IsHTML(true);
+/*
+//Set who the message is to be sent from
+$mail->setFrom($alumno->email, $alumno->Nombre);
+//Set who the message is to be sent to
+//$mail->addAddress('admin@nuevaescenateatro.com', 'Nueva Escena Teatro');
+$mail->addAddress('nblanco@ya.com', 'Nueva Escena Teatro');
+//Set the subject line
+$mail->Subject = 'Inscripción Cursos Nueva Escena 2014/15';
+//Preparo el fichero PDF
+$doc = $pdf->Output('', 'S');
+//Read an HTML message body from an external file, convert referenced images to embedded,
+//convert HTML into a basic plain-text alternative body
+$mail->AddStringAttachment($doc, 'FichaCurso.pdf', 'base64', 'application/pdf');
+$mail->Send();
+//Redirección
+file_put_contents('FichaCurso.pdf', $doc);
+header('Location: '.$file);
+*/
+// Configuro SMPT
+// $mail->IsSMTP();
+//Con la propiedad Mailer le indicamos que vamos a usar un
+//servidor smtp
+$mail->isSMTP();
+$mail->SMTPOptions = array(
+	'ssl' => array(
+		'verify_peer' => false,
+		'verify_peer_name' => false,
+		'allow_self_signed' => true
+	)
+);
+
+//$mail->SMTPDebug = 3;
+//$mail->Debugoutput = function($str, $level) { Logger::log("MAIL", "SMTP debug level $level; message: $str", "mail.txt"); };
+
+$config = Config::read('mail');
+
+$emailenvio = "admin@nuevaescenateatro.com"; //$config['Address']['Mail'];
+
+$mail->Host = $config['MailConfig']['Host'];
+$mail->Port = $config['MailConfig']['Port'];
+$mail->SMTPAuth = $config['MailConfig']['SMTPAuth'];
+$mail->Username = $config['MailConfig']['Username'];
+$mail->Password = $config['MailConfig']['Password'];
+
+// Envio inicial a Juanjo
+$mail->setFrom('info@nuevaescenateatro.com', utf8_decode('Inscripción Alumno'));
+$mail->addAddress($emailenvio, "Gestor de inscripciones");     // Add a recipient
+
+if ($mail->addReplyTo($alumno->email, utf8_decode($alumno->Nombre))) {
+	$mail->Subject = 'Ficha Curso ' . $anno . '-' . sprintf('%02u',$anno + 1);
+	$mail->Body    = "Nueva Inscripción en la página web de Nueva Escena.\n\n" .
+		"Alumno: " . $alumno->Nombre . "\nEmail " . $alumno->email . "\n";
+
+	//Envio el fichero
+	$mail->addAttachment($file);         // Add attachments
+
+	if (!$mail->send()) {
+		echo "<div class='alert alert-danger'>";
+		echo "<h3>Lamentablemente, no se ha podido realizar la inscripci&oacute;n</h3></div>";
+	} else {
+		$mail->ClearAllRecipients(); // clear all
+		$mail->ClearReplyTos();
+
+		// Copia del mensaje al usuario
+		$mail->setFrom('info@nuevaescenateatro.com', utf8_decode('Inscripción Alumno'));
+		$mail->addAddress($alumno->email, utf8_decode($alumno->Nombre));     // Add a recipient
+		$mail->Subject = "Inscripción en la página web de Nueva Escena.";
+		$mail->Body    = "Se adjunta PDF con la copia de su inscripción a cursos de Nueva Escena.\n\nSaludos,\nJuan José Severo Huertas.\nDirector de la compañia de teatro \"Nueva Escena\"";
+
+		if (!$mail->send()) {
+			echo "<div class='alert alert-warning'>";
+			echo '<h3>Inscripci&oacute;n realizada correctamente</h3><p>Lamentablemente, no hemos podido enviarle una copia.</p></div>';
+		} else {
+			echo "<div class='alert alert-success'>";
+			echo "<h3>Inscripci&oacute;n realizada correctamente</h3><p>Compruebe que haya llegado una copia a su buz&oacute;n</p></div>";
+		}
+	}
+} else {
+	echo "<div class='alert alert-danger'>";
+	echo "<h3>Lamentablemente, no se ha podido realizar la inscripci&oacute;n</h3><p>La direcci&oacute;n de email indicada (".$alumno->email.") es incorrecta.</p></div>";
+}
+
+View::select(null,null);
+
+// Borro el fichero una vez enviado
+@unlink($file);
+unset($mail);
+unset($pdf);
+?>

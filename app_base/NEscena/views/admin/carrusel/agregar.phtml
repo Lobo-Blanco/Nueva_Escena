@@ -1,0 +1,10 @@
+<?php 
+	View::content();
+?>
+<form class="w3-form w3-margin-bottom" id="frmDatos" action="javascript:Wrapper('<?= PUBLIC_PATH ?>administration/carrusel/agregar', 'frmDatos');">
+	<h4>Añadir frase</h4>
+	<label class="w3-label w3-text-blue"><b>Texto</b></label>
+	<?= Form::textarea('carrusel.Texto', 'class="w3-input w3-border" style="height:200px;"'); ?><br>
+	<input type="submit" value="A&ntilde;adir">
+	<input type="reset" value="Cancelar" onClick="javascript:Wrapper('*');"><br>
+<?= Form::close() ?>
