@@ -3,3 +3,4 @@
 galeria*\
 .vscode\
 *.sql
+sess_*
