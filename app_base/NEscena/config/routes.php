@@ -27,6 +27,6 @@ return [
         /**
          * Status del config.php/config.ini
          */
-        '/micromonologos' => 'pages/micromonologos2024',
+        '/micromonologos' => 'pages/micromonologos2025',
         ],
 ];

@@ -46,4 +46,26 @@ return [
          */
         'routes' => '1',
     ],
+    /**
+     * mail: Datos para el correo, debug: 0 = off, 1 = client messages, 2 = client and server messages
+     */
+    'mail' => [
+        'host' => 'mail.nuevaescenateatro.com',
+        'port' => 465,
+        'username' => 'auto@nuevaescenateatro.com',
+        'password' => 'UqUqYEpu3qVfAK',
+        'from_email' => 'director@nuevaescenateatro.com',
+        'from_name' => 'Dirección de Nueva Escena',
+        'smtp_auth' => true,
+        'smtp_secure' => 'ssl',
+        'charset' => 'UTF-8',
+        'is_html' => true,
+        'debug' => 0
+    ],
+    'director' => [
+            "juanjosevero@hotmail.com" => "Juan José Severo"
+        ],
+    'webmaster' => [
+            "nacor.blanco@gmail.com" => "Nacor Manuel Blanco López"
+        ]
 ];

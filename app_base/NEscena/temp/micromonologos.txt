@@ -1,0 +1,109 @@
+{
+    "nombre": "Nacor Manuel Blanco L\u00f3pez",
+    "telefono": "619221548",
+    "email": "nacor.movil@gmail.com",
+    "localidad": "\u00c1vila",
+    "provincia": "\u00c1vila",
+    "edad": "60",
+    "experiencia": "improvisacion",
+    "comentarios": ""
+}{
+    "nombre": "Sonsoles ",
+    "telefono": "620469618",
+    "email": "sonsi_maro@hotmail.com",
+    "localidad": "\u00c1vila",
+    "provincia": "\u00c1vila",
+    "edad": "40",
+    "experiencia": "improvisacion",
+    "comentarios": "Porque voy a clases de impro y lo estamos practicando y porque me gustan mucho los monologos"
+}{
+    "nombre": "Sara Mart\u00ednez Garmilla",
+    "telefono": "606982256",
+    "email": "sara.martinez.garmilla@gmail.com",
+    "localidad": "\u00c1vila",
+    "provincia": "\u00c1vila",
+    "edad": "33",
+    "experiencia": "improvisacion",
+    "comentarios": "Me interesa probarme a mi misma y disfrutar de un nuevo reto de improvisaci\u00f3n."
+}{
+    "nombre": "Sara Mart\u00ednez Garmilla",
+    "telefono": "606982256",
+    "email": "sara.martinez.garmilla@gmail.com",
+    "localidad": "\u00c1vila",
+    "provincia": "\u00c1vila",
+    "edad": "33",
+    "experiencia": "improvisacion",
+    "comentarios": "Me interesa probarme a mi misma y disfrutar de un nuevo reto de improvisaci\u00f3n."
+}{
+    "nombre": "\u00d3scar Garc\u00eda Ruiz ",
+    "telefono": "604824089",
+    "email": "chaletfaema@gmail.com",
+    "localidad": "\u00c1VILA",
+    "provincia": "\u00c1VILA",
+    "edad": "54",
+    "experiencia": "teatro",
+    "comentarios": "Por qu\u00e9 lo considero un reto...para seguir progresando como actor"
+}{
+    "nombre": "Javier Gal\u00e1n Caballero ",
+    "telefono": "678768850",
+    "email": "javiergalancaballero@gmail.com",
+    "localidad": "\u00c1vila ",
+    "provincia": "\u00c1vila",
+    "edad": "47",
+    "experiencia": "improvisacion",
+    "comentarios": "Para hacer pasar un buen rato al p\u00fablico....."
+}{
+    "nombre": "Angelines Cutanda Caballero ",
+    "telefono": "656563899",
+    "email": "angelines-acc@hotmail.com",
+    "localidad": "Navarredonda de Gredos",
+    "provincia": "\u00c1vila ",
+    "edad": "54",
+    "experiencia": "improvisacion",
+    "comentarios": "Para pasar un buen rato junto a mis compa\u00f1eros "
+}{
+    "nombre": "Mercedes Serret Jornet ",
+    "telefono": "699276047",
+    "email": "msserret@hotmail.com",
+    "localidad": "Villaviciosa",
+    "provincia": "\u00c1vila",
+    "edad": "68",
+    "experiencia": "improvisacion",
+    "comentarios": ""
+}{
+    "nombre": "Maria Lourdes Blanco",
+    "telefono": "650069498",
+    "email": "lrdsblnc@gmail.com",
+    "localidad": "Avila",
+    "provincia": "Avila",
+    "edad": "63",
+    "experiencia": "improvisacion",
+    "comentarios": ""
+}{
+    "nombre": "Sinforoso S\u00e1ez S\u00e1nchez ",
+    "telefono": "675635089",
+    "email": "esealcubo1@gmail.com",
+    "localidad": "\u00c1vila",
+    "provincia": "Avila",
+    "edad": "68",
+    "experiencia": "improvisacion",
+    "comentarios": " Colaboraci\u00f3n y entusiasmo "
+}{
+    "nombre": "Sinforoso S\u00e1ez S\u00e1nchez ",
+    "telefono": "675635089",
+    "email": "esealcubo1@gmail.com",
+    "localidad": "\u00c1vila",
+    "provincia": "Avila",
+    "edad": "68",
+    "experiencia": "improvisacion",
+    "comentarios": " Colaboraci\u00f3n y entusiasmo "
+}{
+    "nombre": "Lydia",
+    "telefono": "646971156",
+    "email": "lydiarrieroma12@gmail.com",
+    "localidad": "\u00c1vila ",
+    "provincia": "Castilla y Le\u00f3n ",
+    "edad": "23",
+    "experiencia": "ninguna",
+    "comentarios": ""
+}

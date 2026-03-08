@@ -18,7 +18,9 @@
  * MailController - Controlador para gestionar emails /app/controllers
  */
 
-include APP_PATH . "services/mail_service.php";
+include_once APP_PATH . "services/mail_service.php";
+
+use Services\MailService;
 
 class MailController extends AppController
 {
@@ -28,6 +30,113 @@ class MailController extends AppController
     {
         parent::__construct($args);
         $this->mailService = new MailService();
+    }
+
+    public function micromonologos() {
+        View::select(null, "inner-page");
+
+        if (Input::hasPost("nombre")) {
+            $this->nombre = Input::post("nombre");
+            $this->telefono = Input::post("telefono");
+            $this->email = Input::post("email");
+            $this->localidad = Input::post("localidad");
+            $this->provincia = Input::post("provincia");
+            $this->edad = Input::post("edad");
+            $this->experiencia = Input::post("experiencia");
+            $this->comentarios = Input::post("comentarios");
+
+            $data = [
+                "nombre" => $this->nombre,
+                "telefono" => $this->telefono,
+                "email" => $this->email,
+                "localidad" => $this->localidad,
+                "provincia" => $this->provincia,
+                "edad" => $this->edad,
+                "experiencia" => $this->experiencia,
+                "comentarios" => $this->comentarios,
+            ];
+
+            /*
+                Guardo la información para decidir que hacer con ella
+            */
+            $archivo = APP_PATH . 'temp/micromonologos.txt';
+            $json = json_encode($data, JSON_PRETTY_PRINT);
+            file_put_contents($archivo, $json, FILE_APPEND);
+
+            try {
+                $mailService = new MailService();
+
+                if ($mailService->enviarInscripcionMicromonologos($data, Input::post("asunto"), "micromonologos2025")) {
+                    View::select("micromonologos");
+                    Flash::valid('¡Inscripción completada con éxito!');
+                    $this->exito = true;
+                }
+            } catch (Exception $e) {
+                View::select("micromonologos");
+                Flash::error('¡Inscripción no realizada!');
+                $this->exito = false;
+            }
+        }
+    }
+
+    /**
+     * Envía email de contacto (POST)
+     */
+    public function contacto()
+    {
+        View::select(null, null);
+
+        if (Input::isAjax()) {
+            if (Input::hasPost('name')) {
+                //$data = Input::post('contact');
+
+                $nombre = Input::post('name');
+                $email = Input::post('email');
+
+                try {
+                    if ($this->mailService->enviarFormularioContacto($email, $nombre, Input::post('subject'), Input::post('message'))) {
+                        $respuesta = [
+                            'success' => true,
+                            'message' => 'Mensaje enviado correctamente. Te responderemos pronto.',
+                        ];
+                    } else {
+                        throw new Exception("El servidor de correo no responde.");
+                    };
+                } catch (Exception $e) {
+                    $respuesta = [
+                        'success' => false,
+                        'message' => $e->getMessage(),
+                    ];
+                }
+
+                View::select(null, 'json');
+                $this->data = $respuesta;
+            };
+        }
+    /*
+        View::template("inner-page");
+ 
+        if (Input::hasPost('name')) {
+            //$data = Input::post('contact');
+
+            $this->nombre = Input::post('name');
+            $this->email = Input::post('email');
+
+            $director = Config::get('config.webmaster');
+            try {
+                //if ($this->mailService->sendContactEmail($this->email, $this->nombre, Input::post('message'), Input::post('subject'), $director)) {
+                //    $this->error = false;
+                //} else {
+                    throw new Exception("El servidor de correo no responde.");
+                //};
+            } catch (Exception $e) {
+                $this->error = true;
+                $this->errorText = $e->getMessage();
+            }
+        } else {
+            Redirect::to("#contact");
+        };
+*/
     }
 
     /**
@@ -46,7 +155,9 @@ class MailController extends AppController
             $result2 = $this->mailService->sendContactEmail(
                 'nacor.blanco@gmail.com',
                 'Webmaster de Nueva Escena Teatro',
-                "Prueba de correo para Juanjo"
+                "Prueba de correo para Juanjo",
+                "Esto es una prueba",
+                Config::get("config.webmaster")
             );
 
             if ($result2 && $result2) {

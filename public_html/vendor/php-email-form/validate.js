@@ -26,6 +26,11 @@
   });
 
   function php_email_form_submit(thisForm, action, formData) {
+    // Configurar timeout para 20 segundos
+    let autoHideTimeout = setTimeout(() => {
+      hideAllMessages(thisForm);
+    }, 20000);
+    
     fetch(action, {
       method: 'POST',
       body: formData,
@@ -33,28 +38,68 @@
     })
     .then(response => {
       if( response.ok ) {
-        return response.text()
+        return response.json()
       } else {
         throw new Error(`${response.status} ${response.statusText} ${response.url}`); 
       }
     })
     .then(data => {
+      clearTimeout(autoHideTimeout);
       thisForm.querySelector('.loading').classList.remove('d-block');
-      if (data == "02" || data.trim() == ""){
-        displayError(thisForm, "Mensaje NO Enviado");
-      } else {
-        if (data == "00") {
+      
+      // NUEVO: Procesar respuesta en formato array/objeto
+      if (data && typeof data === 'object') {
+        if (data.success === true || data.success === "true" || data.success === 1) {
+          // Éxito
+          thisForm.querySelector('.sent-message').innerHTML = data.message || "Mensaje enviado con éxito";
           thisForm.querySelector('.sent-message').classList.add('d-block');
-        } else if (data == "01") {
-          displayError(thisForm, "Mensaje Enviado SIN copia a su correo");
+          thisForm.reset();
+        } else {
+          // Error
+          thisForm.querySelector('.error-message').innerHTML = data.message || "Error al enviar el mensaje";
+          thisForm.querySelector('.error-message').classList.add('d-block');
         }
-        thisForm.reset(); 
+      } else {
+        // Fallback para respuestas antiguas
+        handleLegacyResponse(thisForm, data);
       }
+      
+      // Programar ocultamiento después de 20 segundos
+      setTimeout(() => {
+        hideAllMessages(thisForm);
+      }, 20000);
     })
     .catch((error) => {
+      clearTimeout(autoHideTimeout);
       displayError(thisForm, error);
+      
+      // Programar ocultamiento después de 20 segundos
+      setTimeout(() => {
+        hideAllMessages(thisForm);
+      }, 20000);
     });
   }
+
+  function hideAllMessages(thisForm) {
+    thisForm.querySelector('.loading').classList.remove('d-block');
+    thisForm.querySelector('.error-message').classList.remove('d-block');
+    thisForm.querySelector('.sent-message').classList.remove('d-block');
+  }
+
+  // Función para manejar respuestas antiguas (compatibilidad)
+  function handleLegacyResponse(thisForm, data) {
+    if (data == "02" || data.trim() == "") {
+      displayError(thisForm, "Mensaje NO Enviado");
+    } else {
+      if (data == "00") {
+        thisForm.querySelector('.sent-message').classList.add('d-block');
+      } else if (data == "01") {
+        displayError(thisForm, "Mensaje Enviado SIN copia a su correo");
+      }
+      thisForm.reset();
+    }
+  }
+
   function displayError(thisForm, error) {
     thisForm.querySelector('.loading').classList.remove('d-block');
     thisForm.querySelector('.error-message').innerHTML = error;

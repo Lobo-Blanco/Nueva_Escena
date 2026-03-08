@@ -1,0 +1,272 @@
+<!-- ======= Breadcrumbs ======= -->
+<section id="breadcrumbs" class="breadcrumbs">
+  <div class="container">
+    <ol>
+      <li><a href="<?= PUBLIC_PATH ?>">Volver a Nueva Escena</a></li>
+      <li><a href="<?= PUBLIC_PATH ?>micromonologos">Micromonólogos</a></li>
+      <li>Confirmación de Inscripción</li>
+    </ol>
+  </div>
+</section><!-- End Breadcrumbs -->
+
+<!-- ======= Thank You Section ======= -->
+<section id="thank-you" class="thank-you">
+  <div class="container">
+    <div class="content">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="thank-you-box">
+            <div class="thank-you-icon">
+              <i class="ri-checkbox-circle-fill"></i>
+            </div>
+            
+            <h3 class="thank-you-title">¡Inscripción Confirmada con Éxito!</h3>
+            
+            <div class="thank-you-message">
+              <p>Hola <strong><?= isset($nombre) ? htmlspecialchars($nombre) : 'Participante' ?></strong>,</p>
+              <p>Tu inscripción para el <strong>I Concurso de Improvisación de Micromonólogos</strong> ha sido registrada correctamente.</p>
+              <p>Te hemos enviado un correo de confirmación a <strong><?= isset($email) ? htmlspecialchars($email) : 'tu dirección de email' ?></strong> con todos los detalles.</p>
+            </div>
+  <!--          
+            <div class="alert alert-success" role="alert">
+              <h4 class="alert-heading"><i class="ri-information-line"></i> Número de inscripción: 
+                <span class="badge bg-primary">#<?= isset($id_inscripcion) ? $id_inscripcion : date('YmdHis') ?></span>
+              </h4>
+            </div>
+  -->          
+            <div class="next-steps mt-4">
+              <h4 class="mb-3"><i class="ri-list-check"></i> Próximos pasos:</h4>
+              <ul class="list-unstyled">
+                <li class="mb-2"><i class="ri-check-line text-success"></i> Revisa tu correo electrónico (incluye la carpeta de spam)</li>
+  <!--
+                <li class="mb-2"><i class="ri-check-line text-success"></i> Guarda tu número de inscripción</li>
+                <li class="mb-2"><i class="ri-time-line text-warning"></i> Te contactaremos en los próximos días para confirmar detalles</li>
+                <li class="mb-2"><i class="ri-calendar-line text-info"></i> Recibirás información sobre fechas y locales de las fases previas</li>
+  -->
+              </ul>
+            </div>
+            
+            <div class="contact-info mt-4 p-3 bg-light rounded">
+              <h5><i class="ri-phone-line"></i> ¿Tienes dudas?</h5>
+              <p class="mb-0">Puedes contactarnos al: <strong>616 723 219</strong></p>
+              <!-- <p class="small text-muted mb-0">Horario de atención: Lunes a Viernes de 10:00 a 14:00</p> -->
+            </div>
+            
+            <div class="action-buttons mt-5">
+              <a href="<?= PUBLIC_PATH ?>micromonologos" class="btn btn-primary">
+                <i class="ri-arrow-left-line"></i> Volver al Festival
+              </a>
+              <a href="<?= PUBLIC_PATH ?>" class="btn btn-outline-secondary ms-2">
+                <i class="ri-home-line"></i> Ir al Inicio
+              </a>
+  <!--            
+              <button onclick="window.print()" class="btn btn-outline-primary ms-2">
+                <i class="ri-printer-line"></i> Imprimir Confirmación
+              </button>
+  -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Información Adicional -->
+      <div class="row mt-5">
+        <div class="col-lg-4">
+          <div class="info-box">
+            <i class="ri-calendar-event-line"></i>
+            <h5>Fechas Importantes</h5>
+            <p>27 de marzo de 2926</p>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="info-box">
+            <i class="ri-group-line"></i>
+            <h5>Preparación</h5>
+            <p>No es necesario preparar monólogos</p>
+            <p>¡Todo será improvisado!</p>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="info-box">
+            <i class="ri-award-line"></i>
+            <h5>¿Serás tu el ganador?</h5>
+            <p>¡¡¡Mucha suerte!!!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section><!-- End Thank You Section -->
+
+<style>
+/* Estilos específicos para la página de gracias */
+.thank-you {
+    padding: 60px 0;
+}
+
+.thank-you-box {
+    background: white;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.thank-you-icon {
+    font-size: 80px;
+    color: #28a745;
+    margin-bottom: 20px;
+}
+
+.thank-you-title {
+    color: #2c3e50;
+    font-weight: 700;
+    margin-bottom: 20px;
+}
+
+.thank-you-message {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #555;
+    margin-bottom: 30px;
+    text-align: left;
+}
+
+.thank-you-message p {
+    margin-bottom: 15px;
+}
+
+.next-steps {
+    background-color: #f8f9fa;
+    padding: 25px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.next-steps h4 {
+    color: #495057;
+    margin-bottom: 20px;
+}
+
+.next-steps ul li {
+    padding: 5px 0;
+    display: flex;
+    align-items: center;
+}
+
+.next-steps ul li i {
+    margin-right: 10px;
+    font-size: 1.2rem;
+}
+
+.contact-info {
+    text-align: left;
+}
+
+.contact-info h5 {
+    color: #495057;
+    margin-bottom: 10px;
+}
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.action-buttons .btn {
+    padding: 10px 20px;
+}
+
+.info-box {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.08);
+    height: 100%;
+}
+
+.info-box i {
+    font-size: 40px;
+    color: #3498db;
+    margin-bottom: 20px;
+}
+
+.info-box h5 {
+    color: #2c3e50;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.info-box p {
+    color: #666;
+    margin-bottom: 5px;
+}
+
+/* Estilos para impresión */
+@media print {
+    .action-buttons,
+    .breadcrumbs {
+        display: none !important;
+    }
+    
+    .thank-you-box {
+        box-shadow: none;
+        border: 2px solid #ddd;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .thank-you-box {
+        padding: 25px;
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+    
+    .action-buttons .btn {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+}
+</style>
+
+<script>
+// Script para manejar la página de gracias
+document.addEventListener('DOMContentLoaded', function() {
+    // Mostrar fecha de registro
+    const fechaRegistro = new Date();
+    const options = { 
+        weekday: 'long', 
+        year: 'numeric', 
+        month: 'long', 
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit'
+    };
+    
+    // Si quieres mostrar la fecha en algún lugar
+    // document.getElementById('fecha-registro').textContent = 
+    //     fechaRegistro.toLocaleDateString('es-ES', options);
+    
+    // Auto-redirección después de 30 segundos (opcional)
+    setTimeout(function() {
+        console.log('Redirigiendo al inicio en 30 segundos...');
+        // Para habilitar la redirección automática, descomenta:
+        // window.location.href = '<?= PUBLIC_PATH ?>';
+    }, 30000);
+});
+
+// Función para descargar comprobante
+function descargarComprobante() {
+    // Aquí podrías implementar la generación de PDF
+    //alert('Función de descarga de comprobante (próximamente)');
+}
+</script>
