@@ -1,12 +1,10 @@
 	<br />
 	<p><b>GRUPOS EN LOS QUE SE MATRICULA</b></p>
-	<table>
 <?php
 $edades = array("Ni&ntilde;os y ni&ntilde;as de Educación Primaria", "Alumnos de ESO y BACHILLERATO", "J&oacute;venes y Adultos", "Todas las edades", "Mayores de 65 a&ntilde;os y personas con movilidad reducida");
 $semana = array("Lunes","Martes","Mi&eacute;rcoles","Jueves","Viernes", "S&aacute;bado");
 $curso = $parameters['curso'];
 $cursoRegular = (new Talleres)->find("conditions: cursos_id=" . $curso->id . " and pago and activo and not completo", "group: secciones_id", "columns: secciones_id");
-
 if (!$cursoRegular) {
 	echo "<h3>ERROR: No hay talleres en este curso</h3>";
 } else {
@@ -19,6 +17,7 @@ if (!$cursoRegular) {
 
 		$talleres = (new Talleres)->find("order: orden","conditions: activo and not completo and secciones_id = " . $bloque->secciones_id);
 ?>
+	<table>
 	<tr style="height: 40px;">
 		<td colspan="3"><span style="font-weight:bold; color: #CA0000;"><?= strtoupper($seccion->nombre) ?></span></td>
 	</tr>
@@ -35,7 +34,11 @@ if (!$cursoRegular) {
 				$horario = utf8_encode($diasemana) . ", de " . strftime('%H:%M', $horainicio) . " a " . strftime('%H:%M', $horafin) . " horas";
 			}
 			echo "<tr><td style='width:99%'><span style='font-weight: bold;'>" .  stripslashes($taller->nombre) . ": " . $edades[$taller->edad] .".</span> " . $horario . "</td>";
-			echo "<td><input type='checkbox' name='taller[frmMat" . sprintf('%04u%04u%04u%02u',$curso->id,$taller->secciones_id,$taller->id,$taller->edad) . "]' value='X' disabled></td></tr>";
+			echo "<td><input type='checkbox' class='form-check-input taller-checkbox disabled' 
+                                           name='talleres[" . $taller->secciones_id . "][]' 
+                                           value='". $taller->id . "' 
+                                           id='taller_" . $taller->id . "_edad_" . $taller->edad ."'></td></tr>";
+			//echo "<td><input type='checkbox' name='taller[frmMat" . sprintf('%04u%04u%04u%02u',$curso->id,$taller->secciones_id,$taller->id,$taller->edad) . "]' value='X' disabled></td></tr>";
 
 		}
 	}
@@ -43,7 +46,7 @@ if (!$cursoRegular) {
 	$cursoNoRegular = (new Talleres)->find("conditions: cursos_id=" . $curso->id . " and pago > 1 and activo and not completo", "group: secciones_id", "columns: secciones_id");
 
 	if ($cursoNoRegular) {
-		foreach ($cursoRegular as $bloque) {
+		foreach ($cursoNoRegular as $bloque) {
 			$seccion = (new Secciones)->find_first("conditions: id = " . $bloque->secciones_id, "columns: nombre, activo");
 
 			if ($seccion->activo == 0) {
@@ -65,7 +68,12 @@ if (!$cursoRegular) {
 
 					$horario = "(Fechas y horarios a concretar)";
 					echo "<tr><td colspan='2'><span style='font-weight:bold;'>" .  stripslashes($taller->nombre) . ": " . $edades[$taller->edad] .".</span> " . $horario . "</td>";
-					echo "<td><input class='text-right' type='checkbox' name='taller[frmMat" . sprintf('%02u%02u%02u%02u',$curso->id,$taller->secciones_id,$taller->id,$taller->edad) . "]' value='X' disabled></td></tr>";
+					echo "<td><input type='checkbox' class='form-check-input taller-checkbox disabled' 
+								name='talleres[" . $taller->secciones_id . "][]' 
+								value='". $taller->id . "' 
+								id='taller_" . $taller->id . "'></td></tr>";
+
+					//echo "<td><input class='text-right' type='checkbox' name='taller[frmMat" . sprintf('%02u%02u%02u%02u',$curso->id,$taller->secciones_id,$taller->id,$taller->edad) . "]' value='X' disabled></td></tr>";
 				}
 			}
 		}

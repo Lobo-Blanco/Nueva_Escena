@@ -222,7 +222,8 @@ function validarInscripcion(f) {
 			}
 
 			var formData = new FormData(document.frmInscripcion);
-	        xmlhttp.open("POST","/alumnos/inscripcion",true);
+			let action = frmInscripcion.getAttribute('action')
+	        xmlhttp.open("POST",action,true);
 			xmlhttp.send(formData);
 		}
 	}
@@ -236,16 +237,17 @@ function matriculaCurso( cOrden, nEdad ) {
 
 	for (x = 1; x < aTags.length; x++) {
 		oTag = aTags[x];
-		cNombre = oTag.name;
+		cNombre = oTag.id;
 
-		if (cNombre.substr(7,6) == "frmMat") {
+		if (cNombre.substr(0,7) == "taller_") {
+			edadTaller = parseInt(cNombre.match(/_edad_(\d+)/)[1]);
 			if (cOrden == "clear") {
 				oTag.checked = false;
 				oTag.disabled = true;
 			} else if (cOrden == "check") {
 				if (oTag.checked) nCount++;
 			} else if (cOrden == "set") {
-				if (cNombre.substr(25,2) == nEdad || cNombre.substr(25,2) == 3) {
+				if (edadTaller == nEdad || edadTaller == 3) {
 					oTag.disabled = false;
 				}
 			}

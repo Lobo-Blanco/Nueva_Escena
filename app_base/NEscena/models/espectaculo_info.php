@@ -1,7 +1,8 @@
 <?php
 class espectaculo_info extends ActiveRecord {
+    protected $source = 'espectaculos_info';
     public function documents($espectaculo_id) {
-        return $this->find("espectaculo_id=$espectaculo_id");
+        return $this->find("espectaculos_id=$espectaculo_id");
     }
     
     public function after_delete() {

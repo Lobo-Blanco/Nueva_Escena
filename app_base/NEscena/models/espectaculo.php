@@ -1,5 +1,6 @@
 <?php
 class Espectaculo extends ActiveRecord {
+	protected $source = 'espectaculos';
     public function initialize() {
         $this->belongs_to('galerias');
     }
